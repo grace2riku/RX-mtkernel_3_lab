@@ -1,0 +1,3 @@
+[submodule "RX-mtkernel_3"]
+	path = RX-mtkernel_3
+	url = https://github.com/grace2riku/RX-mtkernel_3.git

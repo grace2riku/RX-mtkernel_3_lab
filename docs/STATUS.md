@@ -2,6 +2,10 @@
 
 更新日：2026-12-27
 
+## Fork と submodule（2026-12-27）
+
+GitHub CLI 2.86.0 で yuji-katori/RX-mtkernel_3 から公開 Fork grace2riku/RX-mtkernel_3 を作成。子の origin は Fork、upstream は上流。Git 2.52.0.windows.1 で Fork の main と実験用 lab/gr-sakura が同じ 02fb6759dfb2ba0abf11e4f18de27382e2ead06b を指すことを確認。親の初回コミット d2223c0 で除外した子を、このコミットに固定する submodule に変更。子のソース変更、ビルド、実機試験は未実施。[日々の手順](WORKFLOW.md)を参照。
+
 ## 完了
 
 - 2026-12-27、通常版から起動した場合にも画像と同じステータスラインを使えるよう、プロジェクトの `.codex/config.toml` に設定を追加。モデルと推論強度、現在のディレクトリ、モデル、プロジェクト名、Git ブランチ、コンテキスト残量、使用率の順。Python 3.12 の tomllib で起動・再開に共通のランチャー設定との一致を確認。実画面の確認は未実施。
@@ -49,7 +53,7 @@
 
 2026-12-27、Codex の rx-github で直接通信を確認。Schannel で SEC_E_NO_CREDENTIALS が発生したため、子リポジトリと接続テストに限定して OpenSSL を使用。証明書検証は有効。Git 2.52.0.windows.1 で ls-remote と fetch に成功。push は未実施。
 
-## 上流取得結果
+## 上流取得結果（Fork 移行前の記録）
 
 - origin は https://github.com/yuji-katori/RX-mtkernel_3.git
 - main、origin/main、作業中の lab/gr-sakura の HEAD は 02fb6759dfb2ba0abf11e4f18de27382e2ead06b（V1.00.10g）。子リポジトリ内に AGENTS.md なし。

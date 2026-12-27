@@ -6,7 +6,7 @@ CS+／CC-RX、E1デバッガ、USBシリアル変換器を使用します。ユ�
 
 ## 現在の取得状況
 
-GitHubから履歴と全ファイルを取得済みです。作業ブランチは `lab/gr-sakura` です。今後は作業ルートから `git -C RX-mtkernel_3 fetch origin` で更新を取得できます。
+GitHubから履歴と全ファイルを取得済みです。作業ブランチは `lab/gr-sakura` です。親から `git -C RX-mtkernel_3 fetch origin` で Fork の更新を取得します。上流の取得や別PCでのブランチ切替は[開発手順](WORKFLOW.md)を参照してください。
 
 ## 次工程で行うこと
 

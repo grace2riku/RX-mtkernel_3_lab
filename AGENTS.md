@@ -12,7 +12,7 @@
 
 1. このファイル、`docs/STATUS.md`、対象テーマの文書を読む。
 2. `scripts/Check-Environment.ps1` で必要なツールと接続状況を確認する。
-3. 上流は、このディレクトリ直下の `RX-mtkernel_3/` に独立したGitリポジトリとして配置する。クローン後はその中のAGENTS.mdも確認する。
+3. 直下の `RX-mtkernel_3/` は Fork の submodule。子の origin は grace2riku、upstream は yuji-katori。編集前に作業ブランチを確認し、公開時は子を Fork に push してから親に参照を記録する。手順は `docs/WORKFLOW.md` を参照。クローン後はその中のAGENTS.mdも確認する。
 4. ソースの変更前に、そのリポジトリの `git status --short --branch`、origin、HEADを確認する。ユーザーの変更を保持する。
 5. 取得コミット、ツール版、ビルド条件、確認結果を記録する。実行していない確認は「未実施」とする。
 

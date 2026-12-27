@@ -2,6 +2,14 @@
 
 GR-SAKURAを使ってRX対応μT-Kernel 3.0を実験し、将来のRX630移植につなげる作業ディレクトリです。Codexはルートの [AGENTS.md](AGENTS.md) を作業ルールとして使用します。
 
+## 開発を始める
+
+[日々の開発手順とテキスト図](docs/WORKFLOW.md) に、取得、編集、実験の保存、復元の方法をまとめました。
+
+```powershell
+git clone --recurse-submodules https://github.com/grace2riku/RX-mtkernel_3_lab.git
+```
+
 ## 現在の状態
 
 Codex用の作業ルール、環境診断、実験計画、実機確認のチェックリストを準備しました。サンプルのビルド・書込み、NT-Shell実装、GoogleTest＋FFF実装、性能測定、RX630移植は次の工程です。
@@ -71,7 +79,7 @@ RX-mtkernel_3_lab/
   docs/                 計画、手順、採用した結果
   scripts/              Windows用の補助スクリプト
   artifacts/            ローカルの診断、ビルド、実験ログ
-  RX-mtkernel_3/        上流の独立Gitリポジトリ
+  RX-mtkernel_3/        Fork の submodule（親がコミットを固定）
 ```
 
 グローバルのCodex設定、承認設定、システムPATHは変更していません。
