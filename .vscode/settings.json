@@ -1,0 +1,16 @@
+{
+  "terminal.integrated.profiles.windows": {
+    "RX lab PowerShell": {
+      "source": "PowerShell",
+      "env": {
+        "RX_LAB_ROOT": "${workspaceFolder}"
+      },
+      "args": [
+        "-NoExit",
+        "-Command",
+        "Set-Alias -Name codex -Value (Join-Path $env:RX_LAB_ROOT '.vscode\\bin\\codex.cmd') -Scope Global"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "RX lab PowerShell"
+}

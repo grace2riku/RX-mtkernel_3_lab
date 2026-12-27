@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RX lab: gh 認証状態の確認",
+      "type": "process",
+      "command": "gh.exe",
+      "args": ["auth", "status", "--hostname", "github.com"],
+      "problemMatcher": []
+    },
+    {
+      "label": "RX lab: gh ブラウザログイン",
+      "type": "process",
+      "command": "gh.exe",
+      "args": ["auth", "login", "--hostname", "github.com", "--git-protocol", "https", "--web", "--skip-ssh-key"],
+      "problemMatcher": []
+    },
+    {
+      "label": "RX lab: gh リポジトリ確認",
+      "type": "process",
+      "command": "gh.exe",
+      "args": ["repo", "view", "yuji-katori/RX-mtkernel_3", "--json", "nameWithOwner,defaultBranchRef,url"],
+      "problemMatcher": []
+    },
+    {
+      "label": "RX lab: GitHub 接続確認",
+      "type": "process",
+      "command": "git.exe",
+      "args": ["-C", "RX-mtkernel_3", "ls-remote", "--exit-code", "origin", "HEAD"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "RX lab: GitHub から更新を取得",
+      "type": "process",
+      "command": "git.exe",
+      "args": ["-C", "RX-mtkernel_3", "fetch", "origin"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "RX lab: 環境診断",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", "${workspaceFolder}/scripts/Check-Environment.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "RX lab: ターゲット用ツールの存在確認",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", "${workspaceFolder}/scripts/Check-Environment.ps1", "-RequireTargetTools"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# 上流は独立したGitリポジトリとして管理する。
+/RX-mtkernel_3/
+/artifacts/
+/build/
+/third_party/
+/tools.local.json
+*.log
