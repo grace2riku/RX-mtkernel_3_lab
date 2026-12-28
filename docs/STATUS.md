@@ -2,6 +2,24 @@
 
 更新日：2026-12-28
 
+## GR-SAKURA 実機での初回実行
+
+親の基準タグ `gr-sakura-led-v1` は、子の [fd57318](https://github.com/grace2riku/RX-mtkernel_3/commit/fd5731873373cbb1f4bfdd2f023bbe715eca1f43) を参照。試験時のプロジェクトと同一のファイルを保存し、CS+ 生成物を除外した。C ソースは上流 02fb675 のまま。
+
+標準版 GR-SAKURA（R5F563NBDDFP）、RX E2 Lite、JTAG 6 MHz、給電設定 3.3 V、ICLK 設定 96 MHz。子 02fb675 の CS+ 設定変更後に CC-RX V3.08.00 でリビルドした DefaultBuild/GR_SAKURA.abs を使用。保存した成果物との一致を確認し、ユーザーの上書き承認後に CS+ で「デバッグ・ツールへダウンロード」を実行。usermain_gr_sakura_sample.c の usermain 先頭（28行目、0xFFF021EC）で BREAK を確認。F5 相当の実行操作後に「実行中」と「Sleep」を確認。ユーザーが基板上の LED D2（PA1）の点滅を目視確認。既存サンプルの LED 動作試験は合格。周期測定、割込み・タスクの個別確認、リセット試験、UART 試験は未実施。
+
+## CS+ でのリビルド（2026-12-28 23:21）
+
+ユーザーが子 02fb675 の設定変更後に DefaultBuild をリビルド。成功 1、失敗 0、エラー 0。品質記録で警告 4 件すべてが評価版通知 W0561016 と確認。初回と最終 .mot がバイト単位で一致し、最終 .map の差は日時のみ。この時点では書込み前。
+
+## E1 と E2 Lite の確認（2026-12-28）
+
+ユーザー申告では別の Windows 11 PC で約2日前に E1 が動作。この PC は E1 のドライバー読み込みエラーが継続。両 PC の設定差は未特定。ユーザー申告の機種は E2 Lite。E2 Lite 用に WinUSB ドライバー 3.0.0.0 が登録済みであることを pnputil と INF で確認。USB 接続後に Windows で E2 Lite を検出。状態 OK、問題コード 0、使用中のサービス WINUSB、ドライバー 3.0.0.0。CS+ で子リポジトリの GR_SAKURA.mtpj が開いており、デバッグ・ツールの表示は RX E1(JTAG) と確認。その後、ユーザーの画面で RX E2 Lite への切替と非接続状態を確認。JTAG 6 MHz、EXTAL 12 MHz、給電設定あり（3.3 V）。ユーザーの保存後、子の GR_SAKURA.mtpj の R5F563NBDxFP 用設定で動作周波数 100 → 96 MHz、JTAG 16.5 → 6 MHz、給電あり 3.3 V、CC-RX V3.08.00 を確認。ユーザー確認では標準版 GR-SAKURA 単体で拡張基板・外付け回路なし。基板側の USB と外部電源は取り外し済み。ユーザーが E2 Lite の14ピン接続完了と実刻印 R5F563NBDDFP を確認。CS+ の R5F563NBDxFP と一致。配線後の Windows で E2 Lite は OK。基板の消費電流は未測定。接続後の結果は初回実行の項を参照。Windows の保護設定は変更していない。
+
+## GR-SAKURA 初回ビルド（2026-12-28）
+
+親 d660b88、子 02fb675（lab/gr-sakura）の複製で CS+ V8.16.00／CC-RX V3.08.00、DefaultBuild 成功。エラー 0 件、評価版警告 W0561016 が 5 件。最終マップで D2 点滅サンプルのリンクを確認。[条件と実機での観察点](GR-SAKURA.md)を参照。通常ユーザーの Windows で確認時に E1 に該当するデバイスと COM ポートは検出されず。ユーザーより E1 の14ピン接続、E1 給電、別 PC で動作したジャンパ設定の維持を確認。その後 USB 接続で E1 を検出。Windows 11 Pro で E1usb.sys の読み込みがブロックされ、コード 39（Code Integrity イベント 3077）。CS+ 接続は保留。ドライバーと Windows の保護設定は変更していない。書込み、実機動作、UART 試験は未実施。
+
 ## 開発手順の見直し（2026-12-28）
 
 親 dece5af、子 02fb675、Git 2.52.0.windows.1 で作業場所と接続先を確認。[日々の開発手順](WORKFLOW.md)と[Git コマンド集](GIT-COMMANDS.md)を分離。作業場所、保存順、上流の更新を SVG 図で示した。GR_SAKURA.mtpj に両方の usermain ソースが登録されていることを確認。ビルド対象の確定、ビルド、実機確認、フォーク元からの更新取り込みは未実施。
@@ -38,7 +56,7 @@ GitHub CLI 2.86.0 で yuji-katori/RX-mtkernel_3 から公開 Fork grace2riku/RX-
 | OSシェル | Windows PowerShell 5.1 |
 | Git | 2.52.0.windows.1 |
 | CS+ for CC | インストール登録8.16.0091、製品版ファイルCubeSuite+Version.txtはV8.16.00。CubeSuiteW+.exeの内部ファイル版は9.16.00.09 |
-| CC-RX | V3.08.00、ccrx/asrx/rlinkのファイルあり。ccrxの起動で版表示を確認。ビルド・ライセンス有効性は未確認 |
+| CC-RX | V3.08.00、ccrx/asrx/rlinkのファイルあり。ccrxの起動で版表示を確認。評価版で初回ビルド成功 |
 | CC-RXの場所 | `C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RX\V3.08.00\bin` |
 | e² studio | RA FSP 6.3.0付属版あり。RX用環境としては未確認 |
 | CMake／CTest／Ninja | e² studioのplugins下に実行ファイルあり。PATH上には未検出 |
@@ -69,4 +87,4 @@ GitHub CLI 2.86.0 で yuji-katori/RX-mtkernel_3 から公開 Fork grace2riku/RX-
 - 遅延取得を無効にして全2,267オブジェクトを確認。git fsck --full は正常終了。作業ツリーは変更なし。
 - Gitのユーザー共通ignoreファイルはアクセス拒否の警告あり。親の .gitignore は有効。
 
-次は CS+ V8.16.00／CC-RX V3.08.00 で DefaultBuild を確認。ビルド、書込み、実機試験、NT-Shell、PC単体テスト、性能測定、RX630移植は未実施。
+取得時点で未実施だった DefaultBuild は冒頭の記録を参照。
