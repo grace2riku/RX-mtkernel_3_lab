@@ -2,6 +2,10 @@
 
 更新日：2026-12-28
 
+## LED サンプルの実機デバッグ
+
+親 b514d5c（gr-sakura-led-v1）、子 fd57318。CS+ と E2 Lite で CMT2 起床要求の86行目、LED 反転の80行目、次の待ちの79行目の順に停止を確認。追加したハードウェアブレークを解除し F5 で再開。「実行中」「Sleep」を確認。[起動経路と再現手順](LED-DEBUG.md) に記録。周期測定、リセット試験、UART 試験は未実施。NT-Shell と PC テストの実施順は検討中。
+
 ## GR-SAKURA 実機での初回実行
 
 親の基準タグ `gr-sakura-led-v1` は、子の [fd57318](https://github.com/grace2riku/RX-mtkernel_3/commit/fd5731873373cbb1f4bfdd2f023bbe715eca1f43) を参照。試験時のプロジェクトと同一のファイルを保存し、CS+ 生成物を除外した。C ソースは上流 02fb675 のまま。

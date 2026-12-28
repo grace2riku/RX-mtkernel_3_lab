@@ -17,6 +17,7 @@ Codex用の作業ルール、環境診断、実験計画、実機確認のチェ
 - [進捗・確認済み環境](docs/STATUS.md)
 - [実験計画と完了条件](docs/PLAN.md)
 - [GR-SAKURAの初回動作確認](docs/GR-SAKURA.md)
+- [LED の起床処理と CS+ のブレーク手順](docs/LED-DEBUG.md)
 - [PC単体テストの設計](docs/HOST-TESTS.md)
 - [性能測定・RX630移植](docs/PERFORMANCE-AND-RX630.md)
 - [参照資料](docs/REFERENCES.md)
