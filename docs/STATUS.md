@@ -1,6 +1,10 @@
 # 作業状況
 
-更新日：2026-12-27
+更新日：2026-12-28
+
+## Windows の Git 所有者確認（2026-12-28）
+
+Git 2.52.0.windows.1 で親 9496ad0 と子 02fb675 の状態を確認。通常ユーザーと Codex の所有者の違いにより、通常ユーザーで親子の status と submodule status が dubious ownership で停止。両リポジトリのパスを各コマンド内だけ -c safe.directory で指定すると3件とも成功し、子は V1.00.10g と一致。ユーザー承認後、通常ユーザーの Git 設定で親と子の2パスだけを safe.directory に永続登録。所有者・アクセス権は変更せず、通常ユーザーで git status -sb、git -C RX-mtkernel_3 status -sb、git submodule status が一時指定なしで成功。ビルド、実機操作は未実施。
 
 ## Fork と submodule（2026-12-27）
 
