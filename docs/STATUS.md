@@ -2,6 +2,10 @@
 
 更新日：2026-12-28
 
+## 開発手順の見直し（2026-12-28）
+
+親 dece5af、子 02fb675、Git 2.52.0.windows.1 で作業場所と接続先を確認。[日々の開発手順](WORKFLOW.md)と[Git コマンド集](GIT-COMMANDS.md)を分離。作業場所、保存順、上流の更新を SVG 図で示した。GR_SAKURA.mtpj に両方の usermain ソースが登録されていることを確認。ビルド対象の確定、ビルド、実機確認、フォーク元からの更新取り込みは未実施。
+
 ## Windows の Git 所有者確認（2026-12-28）
 
 Git 2.52.0.windows.1 で親 9496ad0 と子 02fb675 の状態を確認。通常ユーザーと Codex の所有者の違いにより、通常ユーザーで親子の status と submodule status が dubious ownership で停止。両リポジトリのパスを各コマンド内だけ -c safe.directory で指定すると3件とも成功し、子は V1.00.10g と一致。ユーザー承認後、通常ユーザーの Git 設定で親と子の2パスだけを safe.directory に永続登録。所有者・アクセス権は変更せず、通常ユーザーで git status -sb、git -C RX-mtkernel_3 status -sb、git submodule status が一時指定なしで成功。ビルド、実機操作は未実施。

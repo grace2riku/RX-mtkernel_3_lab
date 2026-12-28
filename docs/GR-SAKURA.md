@@ -6,7 +6,7 @@ CS+／CC-RX、E1デバッガ、USBシリアル変換器を使用します。ユ�
 
 ## 現在の取得状況
 
-GitHubから履歴と全ファイルを取得済みです。作業ブランチは `lab/gr-sakura` です。親から `git -C RX-mtkernel_3 fetch origin` で Fork の更新を取得します。上流の取得や別PCでのブランチ切替は[開発手順](WORKFLOW.md)を参照してください。
+GitHubから履歴と全ファイルを取得済みです。作業ブランチは `lab/gr-sakura` です。親から `git -C RX-mtkernel_3 fetch origin` で Fork の更新を取得します。上流の更新は[開発手順](WORKFLOW.md)、別PCでのブランチ切替は[Git コマンド集](GIT-COMMANDS.md)を参照してください。
 
 ## 次工程で行うこと
 
@@ -30,7 +30,7 @@ GitHubツールで参照したプロジェクトには、デバイス選択 `R5F
 | 起動・クロック | `mtkernel_3/kernel/sysdepend/gr_sakura/` |
 | T-Monitor通信 | `mtkernel_3/lib/libtm/sysdepend/gr_sakura/tm_com.c` |
 
-汎用エントリとGR-SAKURA用サンプルは別のファイルです。初回ビルドの前に、プロジェクトがどちらを選ぶか調べます。GR-SAKURA用サンプルにはD2（PA1）の反転、CMT2割込みによるタスク起床、任意のOS管理外CMT3割込みの記述があります。LED点滅の周期は有効な割込みと起床条件で変わるため、500msという待ち引数だけから判断しません。
+子の 02fb675 では両ファイルが GR_SAKURA.mtpj に登録され、どちらにも usermain の定義があります。初回は CS+ のビルド対象を確認し、リンクマップでどちらが使われたか確認します。GR-SAKURA用サンプルにはD2（PA1）の反転、CMT2割込みによるタスク起床、任意のOS管理外CMT3割込みの記述があります。LED点滅の周期は有効な割込みと起床条件で変わるため、500msという待ち引数だけから判断しません。
 
 通信実装は `USE_COM` が有効な場合にSCI0（P20=TXD0、P21=RXD0）を使い、ボーレート定義は115200です。ピンが基板のどの端子に出るか、信号レベル、その他の通信設定は基板資料と実際の初期化から確定します。USB接続だけでこのUARTへ接続できるとは仮定しません。
 

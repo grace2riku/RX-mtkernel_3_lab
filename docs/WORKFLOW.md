@@ -1,170 +1,69 @@
-# Fork と submodule で進める日々の開発
+# GR-SAKURA を CS+ で開発する一日
 
-この PC では移行済みです。まず「1」の確認だけ試せます。図はすべて等幅テキストです。PowerShell では `Get-Content docs/WORKFLOW.md -Encoding UTF8` で読めます。
+**CS+ で編集するのは内側のフォルダ（子）。動作確認の結果を書くのは外側のフォルダ（親）です。** いつもこの PC で作業するなら、毎朝ダウンロードする必要はありません。
 
-```text
-yuji-katori/RX-mtkernel_3                 上流
-    |  更新を取り込む (子の upstream)
-    v
-grace2riku/RX-mtkernel_3                 子の origin (公開 Fork)
-    main -------- A                      上流に合わせる
-                   \
-    lab/gr-sakura   A ---- B ---- C      実験を進める
-                    ^             ^
-                    |             |      採用した子のコミット
-    main --------- P1 ---------- P2      実験手順と結果
-grace2riku/RX-mtkernel_3_lab             親の origin
-```
+## 1. 親と子はどこ？
 
-たとえば P1 は基準 A、P2 は動作確認済みの C を記録します。B は開発途中なので親の更新を省けます。親が保存するのは子のコミット ID です。Fork のブランチが進んでも P1 からは A を再現できます。
+PowerShell で今開いている `RX-mtkernel_3_lab` が親です。エクスプローラーでその中の `RX-mtkernel_3` を開くと、そこが子です。末尾の `_lab` が目印です。
 
-## 1. 作業開始時に現在地を確認する
+![親の docs に実験結果を書き、子の mtkernel_3 で CS+ プロジェクトと LED サンプルを開く](images/folders.svg)
 
-以下は原則として実験室のルートで実行します。`git -C RX-mtkernel_3` はそのコマンドだけ子で実行する書き方です。各行の結果を確認し、エラーがあれば次へ進む前に原因を調べます。
+GitHub にも保存先が2つあります。[子のリポジトリ](https://github.com/grace2riku/RX-mtkernel_3) にプログラムを保存し、[親のリポジトリ](https://github.com/grace2riku/RX-mtkernel_3_lab) に「どの版で、どう動いたか」を保存します。
 
-```powershell
-git status -sb
-git -C RX-mtkernel_3 status -sb
-git -C RX-mtkernel_3 remote -v
-git submodule status
-git ls-tree HEAD RX-mtkernel_3
-git -C RX-mtkernel_3 rev-parse HEAD
-```
+たとえば今日の LED 実験に使った子の版を親に記録しておけば、明日プログラムを変えても、今日の版を特定できます。この仕組みが **submodule** です。
 
-移行直後の親は `main`、子は `lab/gr-sakura`。最後の2行で親の記録と子の現在地を比較します。どちらも `02fb675` で始まれば初回の基準です。今後の実験で値は変わります。
+## 2. CS+ でどこを変える？ 確認後はどうする？
 
-| 表示 | 意味と次の操作 |
-| --- | --- |
-| submodule の ID の前が空白 | 子の HEAD と親のインデックスが一致。未保存の変更は子の status で確認 |
-| `-` | 子が未取得。下の初期化手順へ |
-| `+` | 子が別のコミット。親で `git diff --submodule=log` を確認 |
-| `U` | 親で参照が競合。双方の変更と採用する子の ID を確認してから解決 |
-| 子に `HEAD (no branch)` | 固定版の確認には正常。編集前に作業ブランチへ切り替える |
+### 開く → 編集する → 動かす
 
-## 2. 今日の目的に合わせて始める
+1. CS+ で次のプロジェクトを開きます。起点は親フォルダです。
 
-**昨日の続きを同じ PC で行う**場合、子が目的のブランチならそのまま続けます。毎朝の submodule update は不要です。親子に未保存の変更があるときは先にそれぞれで保存し、ブランチ切替や更新を保留します。
+   ```text
+   RX-mtkernel_3\mtkernel_3\ide\cs\GR_SAKURA.mtpj
+   ```
 
-**別 PC で初めて取得する**場合だけ、作業先の一つ上で実行します。
+2. **初回は変更せずに** [既存サンプルの確認手順](GR-SAKURA.md)に沿ってビルドし、元の動作を記録します。プロジェクトには LED サンプルと汎用の `usermain.c` が両方登録されています。どちらが使われるか CS+ で確認し、同じ機能のファイルを追加しないでください。
+3. 例えば LED の動作を変える日は、LED サンプルが使われていることを確認してから、CS+ のプロジェクトツリーで `usermain_gr_sakura_sample.c` を開いて編集します。ファイルの追加やビルド設定の変更も同じプロジェクトで行います。
+4. CS+ で保存してビルドし、GR-SAKURA で変更前と変更後の動作を比べます。
 
-```powershell
-git clone --recurse-submodules https://github.com/grace2riku/RX-mtkernel_3_lab.git
-Set-Location RX-mtkernel_3_lab
-git -C RX-mtkernel_3 remote add upstream https://github.com/yuji-katori/RX-mtkernel_3.git
-```
+### 動いたら、子 → 親の順に保存する
 
-upstream は PC ごとの設定です。既に存在する場合は追加を省きます。親だけを取得済みの場合は先に下の初期化を行います。旧構成の独立クローンが同じ場所に残る別 PC では、その履歴と作業を保ち、別の空きフォルダで新規取得してください。
+CS+ の「保存」で更新されるのは PC 上のファイルです。Git で変更をひとまとまりの履歴にする操作が「コミット」、その履歴を GitHub に送る操作が「プッシュ」です。
 
-**親が記録した実験を再現する**場合は親の main で実行します。初期化だけなら2行目からです。
+![実機確認後、子の lab/gr-sakura にプログラムを、親の main に子の版と実験結果をプッシュする](images/save.svg)
+
+子には変更した C ファイルと意図的に変更したプロジェクト設定を保存します。親には使用した子の版を記録し、実機での結果を [GR-SAKURA.md](GR-SAKURA.md) に書きます。
+
+**最初の動作確認でソースも設定も変えていなければ、親に結果を書いて保存するだけです。**
+
+Codex に頼むときの例です。実際に観察したことを伝えてください。
+
+> LED の点滅が変更前より速くなったことを実機で確認しました。差分を確認して子をコミット・プッシュし、親に使用した版と確認結果を記録してコミット・プッシュしてください。
+
+自分で操作する場合は [Git コマンド集の「3. LED の変更を保存」](GIT-COMMANDS.md#save) を使います。
+
+## 3. フォーク元が更新されたら？
+
+[yuji-katori さんの公開リポジトリ](https://github.com/yuji-katori/RX-mtkernel_3) がフォーク元です。そこから自分の GitHub に作った開発用のコピーが Fork です。**フォーク元が更新されても、作業中の CS+ のファイルは自動では変わりません。** 実験の途中なら今の版で続けられます。
+
+更新内容だけを見るには、親フォルダの PowerShell で次の2行を実行します。作業中のファイルは変わりません。
 
 ```powershell
-git pull --ff-only origin main
-git submodule update --init --recursive
-git submodule status
-```
-
-この状態で CS+ から `RX-mtkernel_3/mtkernel_3/ide/cs/GR_SAKURA.mtpj` を開きます。CS+、CC-RX、機器の準備は別途必要です。
-
-**Fork の最新の実験ブランチで編集する**場合は次を実行します。親の固定版より先へ進むことがあります。
-
-```powershell
-git -C RX-mtkernel_3 fetch origin
-git -C RX-mtkernel_3 switch lab/gr-sakura
-git -C RX-mtkernel_3 pull --ff-only origin lab/gr-sakura
-```
-
-固定版から新しい実験を始めるなら、固定版の状態で `git -C RX-mtkernel_3 switch -c feature/ntshell` のように分岐します。既存ブランチに戻るときは `-c` を外します。
-
-## 3. 例として LED の変更を保存する
-
-以下は将来の例です。最初に既存サンプルの基準結果を保存します。対象ソースのプロジェクト登録を確認し、編集、CS+ ビルド、許可された実機確認を行います。実測していない結果には「未実施」と記載します。
-
-```text
-子で編集 -> 差分確認 -> 子を commit -> Fork に push
-                                         |
-親で記録 <- 採用する子の ID を確認 <-----+
-    |
-    +-> 文書と子の参照を add -> 親を commit -> 親を push
-```
-
-### 子の変更を Fork に保存
-
-```powershell
-git -C RX-mtkernel_3 status -sb
-git -C RX-mtkernel_3 diff
-git -C RX-mtkernel_3 add -- mtkernel_3/kernel/usermain/usermain_gr_sakura_sample.c
-git -C RX-mtkernel_3 diff --cached
-git -C RX-mtkernel_3 commit -m "GR-SAKURA の LED 点滅周期を変更"
-git -C RX-mtkernel_3 push -u origin lab/gr-sakura
-git -C RX-mtkernel_3 rev-parse HEAD
-git -C RX-mtkernel_3 ls-remote origin refs/heads/lab/gr-sakura
-```
-
-最後の2つの ID が一致すれば、今のコミットが Fork のブランチ先端にあります。子の push が失敗したときは親の公開を待ちます。親だけ push しても子のソースは転送されません。
-
-### 採用する時点で親に記録
-
-`docs/GR-SAKURA.md` に子の ID、変更点、ツール版、ビルド条件、期待値と観測値を記録し、`docs/STATUS.md` を更新します。ログは `artifacts/` に置きます。親子とも公開なので機密資料、認証情報、機器の個体情報を含めないでください。
-
-```powershell
-git diff --submodule=log
-git add -- RX-mtkernel_3 docs/GR-SAKURA.md docs/STATUS.md
-git diff --cached --submodule=log
-git commit -m "LED 点滅実験の条件と使用コミットを記録"
-git push origin main
-git status -sb
-git -C RX-mtkernel_3 status -sb
-```
-
-文書だけの日は親で該当ファイルだけを add、commit、push します。子の参照も更新するかは `git diff --cached --submodule=log` で判断できます。VS Code でも「ソース管理」で親と子のどちらを選択しているか確認します。
-
-## 4. 大きな変更と上流更新
-
-**NT-Shell などの機能追加**は子の `lab/gr-sakura` から分岐し、作業単位でコミットします。以下の前半と後半は別のタイミングで実行します。
-
-```powershell
-git -C RX-mtkernel_3 switch -c feature/ntshell
-# 編集とコミット後
-git -C RX-mtkernel_3 push -u origin feature/ntshell
-```
-
-採用時は Fork 内で `feature/ntshell` から `lab/gr-sakura` にマージし、統合結果を確認します。GitHub の PR を使う場合はマージ先の所有者が grace2riku であることを確認します。手元では「2」で実験ブランチを更新し、「3」で統合後の ID を親に記録します。
-
-**上流の変更を検討する日**は子で以下を実行します。fetch と log だけなら作業ファイルは変わりません。
-
-```powershell
-git -C RX-mtkernel_3 fetch upstream --tags
+git -C RX-mtkernel_3 fetch upstream
 git -C RX-mtkernel_3 log --oneline main..upstream/main
 ```
 
-採用を決めたら Fork の main を上流に合わせ、実験ブランチへ統合します。
+1行目が成功し、2行目が空なら、子の `main` にまだ取り込んでいない上流のコミットはありません。行が出たら、それが取り込み候補です。ここで止めて後で判断できます。
 
-```powershell
-git -C RX-mtkernel_3 switch main
-git -C RX-mtkernel_3 pull --ff-only origin main
-git -C RX-mtkernel_3 merge --ff-only upstream/main
-git -C RX-mtkernel_3 push origin main
-git -C RX-mtkernel_3 switch lab/gr-sakura
-git -C RX-mtkernel_3 pull --ff-only origin lab/gr-sakura
-git -C RX-mtkernel_3 merge main
-```
+### 更新を使いたいときだけ
 
-分岐や競合で止まったら `git -C RX-mtkernel_3 status` を確認します。強制 push は避けます。統合後に基準サンプルの回帰確認を行い、子の push、親の記録と push の順で保存します。
+![フォーク元の更新を子の main に取り込み、子の lab/gr-sakura に統合して再ビルドする](images/update.svg)
 
-## 5. 過去の実験を別フォルダで再現する
+1. 今の作業を保存して CS+ を閉じます。
+2. 子の `main` にフォーク元の変更を取り込み、自分の Fork に送ります。
+3. 子の `lab/gr-sakura` にその変更を合わせます。ここで普段開くソースに反映されます。競合が出たら止めて、どちらの変更を残すか確認します。
+4. 同じプロジェクトを CS+ で開き直して再ビルドし、以前の動作を確認します。採用するときは「2」と同じく子 → 親の順に保存します。
 
-節目には親の採用コミットにタグを付けられます。次は将来の例で、タグ名は実験ごとに変えます。
+迷ったら、まず **「フォーク元の更新内容と、GR-SAKURA への影響だけ調べてください。取り込みはまだ行わないでください」** と Codex に依頼できます。
 
-```powershell
-git tag -a exp-perf-v1 -m "GR-SAKURA 初回性能測定"
-git push origin exp-perf-v1
-```
-
-後日、作業中のフォルダをそのままにして、別フォルダに当時の親と子を取得します。
-
-```powershell
-git clone --branch exp-perf-v1 --recurse-submodules https://github.com/grace2riku/RX-mtkernel_3_lab.git ../RX-lab-perf-v1
-git -C ../RX-lab-perf-v1 submodule status
-```
-
-この方法は submodule 導入後の親コミットが対象です。過去の子のコミットも取得できるよう、採用した履歴を Fork に残します。管理対象外の測定ログや当時のツールは別途保管します。
+[取り込みコマンドを見る](GIT-COMMANDS.md#upstream) ｜ [別 PC での取得・過去の実験の復元](GIT-COMMANDS.md)

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="146" viewBox="0 0 800 146" font-family="Yu Gothic UI, Meiryo, sans-serif" fill="#182e44">
+<rect width="800" height="146" rx="15" fill="#fafbfd"/>
+<g transform="translate(12 12)">
+<rect x="0" y="0" width="240" height="122" rx="12" fill="#f1f2f6" stroke="#454960"/>
+<text x="15" y="32" font-size="19" fill="#454960" font-weight="700">実機で確認</text>
+<text x="15" y="68" font-size="20" fill="#454960" font-weight="700">GR-SAKURA</text>
+<text x="15" y="100" font-size="17" fill="#182e44" font-weight="400">変更前と動作を比べる</text>
+<path d="M244 61h18m-8-8 8 8-8 8" stroke="#475569" stroke-width="3" fill="none"/>
+</g>
+<g transform="translate(280 12)">
+<rect x="0" y="0" width="240" height="122" rx="12" fill="#e8f1ff" stroke="#164c9b"/>
+<text x="15" y="32" font-size="19" fill="#164c9b" font-weight="700">先に子をプッシュ</text>
+<text x="15" y="68" font-size="20" fill="#164c9b" font-weight="700">lab/gr-sakura</text>
+<text x="15" y="100" font-size="17" fill="#182e44" font-weight="400">変更したプログラム</text>
+<path d="M244 61h18m-8-8 8 8-8 8" stroke="#475569" stroke-width="3" fill="none"/>
+</g>
+<g transform="translate(548 12)">
+<rect x="0" y="0" width="240" height="122" rx="12" fill="#e6f6ed" stroke="#08624b"/>
+<text x="15" y="32" font-size="19" fill="#08624b" font-weight="700">次に親をプッシュ</text>
+<text x="15" y="68" font-size="20" fill="#08624b" font-weight="700">main</text>
+<text x="15" y="100" font-size="17" fill="#182e44" font-weight="400">子の版と実験結果</text>
+
+</g>
+</svg>

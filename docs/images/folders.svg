@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="322" viewBox="0 0 800 322" font-family="Yu Gothic UI, Meiryo, sans-serif" fill="#182e44">
+<rect width="800" height="322" rx="15" fill="#fafbfd"/>
+<rect x="12" y="12" width="776" height="298" rx="12" fill="#e6f6ed" stroke="#08624b"/>
+<text x="34" y="49" font-size="25" fill="#08624b" font-weight="700">親　RX-mtkernel_3_lab</text>
+<text x="36" y="88" font-size="20" fill="#08624b" font-weight="700">docs/GR-SAKURA.md</text>
+<text x="355" y="88" font-size="19" fill="#182e44" font-weight="400">実機で確認した結果を書く</text>
+<rect x="34" y="112" width="732" height="178" rx="12" fill="#e8f1ff" stroke="#164c9b"/>
+<text x="54" y="148" font-size="24" fill="#164c9b" font-weight="700">子　RX-mtkernel_3</text>
+<text x="54" y="186" font-size="20" fill="#164c9b" font-weight="700">mtkernel_3/ide/cs/GR_SAKURA.mtpj</text>
+<text x="548" y="186" font-size="19" fill="#182e44" font-weight="400">CS+ で開く</text>
+<text x="54" y="233" font-size="18" fill="#182e44" font-weight="400">mtkernel_3/kernel/usermain/</text>
+<text x="54" y="261" font-size="20" fill="#164c9b" font-weight="700">usermain_gr_sakura_sample.c</text>
+<text x="548" y="261" font-size="19" fill="#182e44" font-weight="400">LED の動作を編集</text>
+</svg>
