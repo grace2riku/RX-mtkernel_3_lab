@@ -12,7 +12,7 @@ git clone --recurse-submodules https://github.com/grace2riku/RX-mtkernel_3_lab.g
 
 ## 現在の状態
 
-Codex用の作業ルール、環境診断、実験計画、実機確認のチェックリストを準備しました。この PC で既存サンプルをビルドし、E2 Lite で GR-SAKURA に書き込んで LED D2 の点滅を確認しました。NT-Shell実装、GoogleTest＋FFF実装、性能測定、RX630移植は次の工程です。
+Codex用の作業ルール、環境診断、実験計画、実機確認のチェックリストを準備しました。この PC で既存サンプルをビルドし、E2 Lite で GR-SAKURA に書き込んで LED D2 の点滅を確認しました。GoogleTest＋FFFの最小環境構築、NT-Shell実装、性能測定、RX630移植は次の工程です。
 
 - [進捗・確認済み環境](docs/STATUS.md)
 - [実験計画と完了条件](docs/PLAN.md)

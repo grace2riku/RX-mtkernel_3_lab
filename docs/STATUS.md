@@ -1,10 +1,14 @@
 # 作業状況
 
-更新日：2026-12-28
+更新日：2026-12-29
+
+## PC 単体テストの方針（2026-12-29）
+
+[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) に起票。GoogleTest＋FFF の最小環境を NT-Shell より先に準備する。ユーザー指定の参考プロジェクトを確認するまで構築は保留。既存の MinGW-w64（G++ 11.5.0、x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1 の版と、公開タグの情報のみ確認。ツール選定、依存ライブラリ取得、テスト作成・実行は未実施。
 
 ## LED サンプルの実機デバッグ
 
-親 b514d5c（gr-sakura-led-v1）、子 fd57318。CS+ と E2 Lite で CMT2 起床要求の86行目、LED 反転の80行目、次の待ちの79行目の順に停止を確認。追加したハードウェアブレークを解除し F5 で再開。「実行中」「Sleep」を確認。[起動経路と再現手順](LED-DEBUG.md) に記録。周期測定、リセット試験、UART 試験は未実施。NT-Shell と PC テストの実施順は検討中。
+親 b514d5c（gr-sakura-led-v1）、子 fd57318。CS+ と E2 Lite で CMT2 起床要求の86行目、LED 反転の80行目、次の待ちの79行目の順に停止を確認。追加したハードウェアブレークを解除し F5 で再開。「実行中」「Sleep」を確認。[起動経路と再現手順](LED-DEBUG.md) に記録。周期測定、リセット試験、UART 試験は未実施。
 
 ## GR-SAKURA 実機での初回実行
 
@@ -64,7 +68,7 @@ GitHub CLI 2.86.0 で yuji-katori/RX-mtkernel_3 から公開 Fork grace2riku/RX-
 | CC-RXの場所 | `C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RX\V3.08.00\bin` |
 | e² studio | RA FSP 6.3.0付属版あり。RX用環境としては未確認 |
 | CMake／CTest／Ninja | e² studioのplugins下に実行ファイルあり。PATH上には未検出 |
-| PC用C/C++コンパイラ | PATHと代表的な配置では未検出。ホスト試験の工程で導入・検証が必要 |
+| PC用C/C++コンパイラ | PATH 外に MinGW-w64 あり。採用は未定 |
 | Tera Term | 5.4.0のインストール登録あり |
 | Renesas Flash Programmer | V3.25等のインストール登録あり。接続・書込みは未確認 |
 | COMポート | Win32_SerialPort照会はアクセス拒否。.NET APIの照会は成功し、登録済みCOM名は0件。変換器・E1の接続状態は未確認 |

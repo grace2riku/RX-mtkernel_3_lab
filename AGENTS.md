@@ -5,7 +5,7 @@
 - 日本語で説明・記録する。対象は https://github.com/yuji-katori/RX-mtkernel_3 のRX対応μT-Kernel 3.0。
 - 最初の実機ターゲットはGR-SAKURA（RX63N）。将来は仕事用RX630へ移植する。
 - 開発環境はインストール済みCS+／CC-RX。実機接続はE1デバッガとUSBシリアル変換器を使う。ユーザーは別のWindows PCでこの構成の動作を確認済み。このPCでの動作確認とは区別する。
-- 順序は、環境準備 → 上流のクローン → GR-SAKURAの既存サンプル確認 → NT-Shell → GoogleTest＋FFF → 性能調査 → RX630移植。
+- 順序は、環境準備 → 上流のクローン → GR-SAKURAの既存サンプル確認 → GoogleTest＋FFFの最小環境 → NT-Shell → 性能調査 → RX630移植。
 - 今回の環境準備の状況は `docs/STATUS.md`、実施内容は `docs/PLAN.md` を参照する。
 
 ## 作業を始めるとき
