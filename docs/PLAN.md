@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 0 | Codex用の環境準備 | AGENTS.md、診断、参照資料、作業順序を保存し診断を実行 |
 | 1 | 上流取得と基準確認 | origin・HEADを記録し、GR_SAKURA.mtpjをビルド。実機でサンプルの期待動作を確認 |
-| 2 | GoogleTest＋FFFの最小環境 | PCで実際のアプリケーションCソースを試験し、OS／I/O fakeを使った正常・異常系が実行可能。CTestとXMLを出力 |
+| 2 | [GoogleTest＋FFFの段階別計画](HOST-TESTS.md) | 2A〜2CでOS非依存のLED制御をPCとGR-SAKURAで実行し、別PCでもCTest・XMLと合否を再現。2DでμT-Kernelの待ち・起床をfake化し実機でも確認 |
 | 3 | NT-Shell組込み | 取得版・ライセンスを固定。シェルのhelp、未知コマンド、行編集、入力待ち中の他タスク動作を確認 |
 | 4 | 性能調査 | 条件を固定し、サービスコール・タスク切替・割込み応答・ROM/RAM/スタックを測定、再実行手順と生データを保存 |
 | 5 | RX630移植 | 品種別の差分表、起動・tick・タスク・UART・割込み試験、GR-SAKURAでの回帰確認を保存 |

@@ -18,7 +18,7 @@
 - [2022年TOPPERSコンテスト公式一覧](https://www.toppers.jp/contest.html)：対象作品と以下の公式配布資料へのリンク。
 - [応募資料](https://www.toppers.jp/docs/contest/2022/I06_PST.pdf)
 - [教材スライド](https://www.toppers.jp/docs/contest/2022/I06_slide.pdf)
-- [教材サンプルコードZIP](https://www.toppers.jp/docs/contest/2022/I06_PST.zip)：公式一覧のリンク先。今回ZIPの取得・展開は未実施。
+- [教材サンプルコードZIP](https://www.toppers.jp/docs/contest/2022/I06_PST.zip)：2026-12-29 に取得。ZIP 内の Makefile、testTimerMain.cpp、結果集計用 main.py を読み、[導入計画](HOST-TESTS.md)に反映。教材のビルド・実行は未実施。取得時 SHA-256 は E5A7D58D08DEC8093F3247DEC45B3BF9A03EE98E1F726EBE7B7EC31E7C37419A。
 - [GoogleTest](https://github.com/google/googletest)
 - [GoogleTestのビルド説明](https://github.com/google/googletest/blob/main/googletest/README.md)
 - [Fake Function Framework](https://github.com/meekrosoft/fff)

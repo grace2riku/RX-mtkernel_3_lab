@@ -4,7 +4,7 @@
 
 ## PC 単体テストの方針（2026-12-29）
 
-[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) に起票。GoogleTest＋FFF の最小環境を NT-Shell より先に準備する。ユーザー指定の参考プロジェクトを確認するまで構築は保留。既存の MinGW-w64（G++ 11.5.0、x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1 の版と、公開タグの情報のみ確認。ツール選定、依存ライブラリ取得、テスト作成・実行は未実施。
+[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) （未完了、コメント0件）、TOPPERS の応募資料・教材・配布コード、子の待ち・起床 API と LED 実装を確認し、[段階別計画と6例](HOST-TESTS.md)を作成。親 main 336b99c、子 lab/gr-sakura fd57318。環境診断で CS+、CC-RX、CMake、CTest、Ninja を検出。PATH 上のホスト C++ 候補は未検出。COM は代替照会で0件。以前確認した PATH 外の MinGW-w64（G++ 11.5.0、x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1 を第一候補とする。[Issue の分担](HOST-TESTS.md#issue-の分担)に沿って #1 を更新し、#2〜#5 を起票。チェックリストと相互参照で管理し、5件の本文と未完了状態を確認した。次は [#2 Windows ビルド確認](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/2)。ツール・依存版の確定、ライブラリ導入、テスト作成・実行、別 PC 再現、新規例の RX ビルド・実機確認は未実施。
 
 ## LED サンプルの実機デバッグ
 
