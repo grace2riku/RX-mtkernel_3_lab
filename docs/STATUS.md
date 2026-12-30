@@ -2,6 +2,18 @@
 
 更新日：2026-12-30
 
+## GR-SAKURA への LED 制御の組込み #4（2026-12-30、実機試験合格）
+
+[Issue #4](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/4)。前提 #3 は親 b441939 で統合済み。親 feature/issue-4-gr-sakura-led（基準 aeaf7c5）、子 lab/gr-sakura（[3ac7535](https://github.com/grace2riku/RX-mtkernel_3/commit/3ac7535be98d93e302456bd3be69d2aca57fb207)）。基準タグ gr-sakura-led-v1 の子 fd57318 のタスクと CMT2 を維持。#3（子 a0ada77）で追加した kernel/usermain/app/led.c と led.h は変更していない。
+
+- GR_SAKURA.mtpj の対象外だった汎用 usermain.c の登録を app/led.c に置き換え、SourceItem43 のビルドを有効化。初回は無効のままで E0562310（_led_step 未定義）。CS+ の終了コードは失敗時も 0 だったため、ログ末尾と最終 map を照合した。
+- [ルネサスの GPIO 解説](https://www.renesas.com/ja/support/engineer-school/mcu-programming-peripherals-01-gpio)（D1 の HIGH 点灯・LOW 消灯と LED 番号の切替）と既存サンプルの D2 配線に基づき、PA1 を High で点灯とした。タスク起動前に led_write(0) で PODR.B1 を Low にしてから PDR.B1 を出力に設定。tsk_a は消灯状態で開始し、従来の CMT2 と tk_slp_tsk(500) を保って起床ごとに led_step を呼ぶ。led_write はレジスタ書込み後に 0 を返し、物理的な故障は検出しない。
+- artifacts/issue4/verified/ の新規コピーで CS+ V8.16.00 /bb DefaultBuild、CC-RX V3.08.00、RXv1、C99、_GR_SAKURA_。成功 1、失敗 0、エラー 0、警告 4（すべて W0561016、評価版残り 58 日）。プロジェクト、サンプル、共通 C とヘッダの SHA-256 は作業ツリーと一致。
+- 品質記録の include は config、include、kernel/knlinc、include/sys/sysdepend/cpu/r5f563n。1st の C コンパイル条件で出力を -output=dep に替えた 46 件を調査。共通 C とサンプルが同じ app/led.h を参照し、サンプルは r5f563n の iodefine.h を使用。最終 DefaultBuild/GR_SAKURA.map で led.obj の _led_step、usermain_gr_sakura_sample.obj の _led_write と _usermain を確認。汎用 usermain.obj、ホスト試験用パス、FFF、fake、GoogleTest の混入なし。
+- Windows PowerShell 5.1、WinLibs GCC/G++ 11.5.0、CMake/CTest 3.30.1、Ninja 1.12.1、Debug。Test-Host.ps1 -BuildName issue4 は終了 0、CTest 2/2。ForwardTest.WritesValueOnce と LedTest の TurnsOnThenOff、KeepsOffOnError、RetriesOnNextStep が合格。
+- ユーザーが GR-SAKURA（RX63N）で実機試験 5 項目の合格を確認。ダウンロードは正常終了し、F5 実行で D2 が連続点滅。led_step 内のブレークポイントで停止し、state->on が 0 と 1 で交互に変化した。ブレークポイント解除後も再実行で点滅を継続。点滅周期の実測値は未記録。
+- 作業プロジェクトと検証用コピーの DefaultBuild/GR_SAKURA.mot の SHA-256 は一致（D965AD78DD497565AAA21F4D64A3F0D45915D99BC33FD7B060738F226DEE9CA5）。
+
 ## Windows ホスト試験の CI #11（2026-12-30）
 
 [Issue #11](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/11)・[PR #17](https://github.com/grace2riku/RX-mtkernel_3_lab/pull/17)。親 chore/issue-11-windows-host-ci（基準 b441939）、子 a0ada77。前提 #10 は完了済み。[実行条件・必須チェック候補・実機の範囲](HOST-TESTS.md#github-actions-での確認)を記録。
