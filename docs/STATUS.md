@@ -2,6 +2,15 @@
 
 更新日：2026-12-30
 
+## Windows ホスト試験の CI #11（2026-12-30）
+
+[Issue #11](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/11) に着手。親 chore/issue-11-windows-host-ci（基準 b441939）、子 a0ada77。前提 #10 は完了済み。[実行条件・必須チェック候補・実機の範囲](HOST-TESTS.md#github-actions-での確認)を記録。
+
+- PyYAML 6.0.3 で YAML を読み込み、イベントとジョブ名を確認。WinLibs ZIP の SHA-256 は公開値と一致。Windows PowerShell 5.1、GCC／G++ 11.5.0、CMake／CTest 3.30.1、Ninja 1.12.1、Debug で確認。
+- ローカルで Test-Host.ps1 -BuildName issue11 を実行。GTEST_FILTER=ForwardTest.* で LED 0 件を検出し終了 1。解除後は ForwardTest.WritesValueOnce と LedTest の TurnsOnThenOff、KeepsOffOnError、RetriesOnNextStep が合格（CTest 2/2、終了 0）。
+- 隔離コピーで Setup-HostTests.ps1 による依存 ZIP 2 件の再取得・照合後、-BuildName ci で KeepsOffOnError の期待値を -8 に変更して XML 失敗 1 件、終了 8 を確認。復元後は XML 2 ファイル計 4 件合格、終了 0。
+- GitHub Actions 上の成否と成果物保存、CC-RX ビルド、実機確認は未実施。
+
 ## LED 制御の Windows 試験 #3（2026-12-30）
 
 [Issue #3](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/3) 。親 feature/issue-3-led-host-tests（基準 25807b2）で、子 lab/gr-sakura の [a0ada77](https://github.com/grace2riku/RX-mtkernel_3/commit/a0ada7742e36bd84064395ac19ec14bfaf6d795c) を参照。#4・#5 では #3 の完了コメントに記録する親のマージ SHA と、この子の版を使用する。
