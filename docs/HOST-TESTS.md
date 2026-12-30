@@ -8,6 +8,8 @@
 
 Issue #2 の試験は親の `tests/host/` だけをビルドする。子の初期化、CS+、基板は不要。
 
+初回の合格後は[テストを追加・削除する手順書](HOST-TESTS-GUIDE.md)で、最小試験のコピーを使って練習できる。
+
 ### ツールの準備
 
 [WinLibs の配布ページ](https://github.com/brechtsanders/winlibs_mingw/releases/tag/11.5.0posix-12.0.0-ucrt-r1) から `winlibs-x86_64-posix-seh-gcc-11.5.0-mingw-w64ucrt-12.0.0-r1.zip` を取得し、任意の短いパスに展開する。確認した構成は MinGW-w64 12.0.0、GCC／G++ 11.5.0（x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1。Windows 11 の標準 DLL と UCRT に加え、試験実行には同梱の `libgcc_s_seh-1.dll`、`libstdc++-6.dll`、`libwinpthread-1.dll` が必要。bin を PATH の先頭に置き、ツールと DLL を同じ配布版から使う。

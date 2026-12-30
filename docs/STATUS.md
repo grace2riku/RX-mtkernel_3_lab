@@ -1,6 +1,12 @@
 # 作業状況
 
-更新日：2026-12-29
+更新日：2026-12-30
+
+## 最小試験の変更手順（2026-12-30）
+
+親 feature/issue-2-host-test-setup の 3352349 で VS Code の cmake.sourceDirectory を `${workspaceFolder}/tests/host` に変更し、プッシュした。JSON を解析し、親を起点に CMakeLists.txt を参照できることを確認。VS Code 画面での動作確認は未実施。子 lab/gr-sakura fd57318 は変更なし。
+
+[テスト開発手順書](HOST-TESTS-GUIDE.md)を作成し、検証後に[Issue #6](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/6)を起票。前回と同じ WinLibs、依存 ZIP、Debug 設定で artifacts/practice/ のコピーを使用した。既存ファイルへの 0 のケース追加・削除、別ファイルでの負数の検証・削除、C ファイルの追加・削除で GoogleTest は各回 1→2→1 件、CTest は毎回 1/1 合格。負数だけの選択実行と fake 定義の移動も合格。コピーの復元時に設定の書き戻しに失敗したため、元の CMakeLists.txt を再コピー。再ビルドと一覧表示で ForwardTest.WritesValueOnce の1件に戻ったことを確認した。ログは同フォルダの *.log。Issue #3〜#5 は未着手。
 
 ## Windows の最小試験（2026-12-29）
 
