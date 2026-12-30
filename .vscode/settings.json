@@ -12,5 +12,6 @@
       ]
     }
   },
-  "terminal.integrated.defaultProfile.windows": "RX lab PowerShell"
+  "terminal.integrated.defaultProfile.windows": "RX lab PowerShell",
+  "cmake.sourceDirectory": "${workspaceFolder}/tests/host"
 }

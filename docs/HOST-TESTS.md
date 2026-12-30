@@ -1,8 +1,65 @@
 # GoogleTest＋FFF 導入計画
 
-[全体計画](PLAN.md)の段階2を具体化する。[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) は最初の1例をチームで再現できるところまでを目安とする。以下は設計案で、テスト環境はまだ構築していない。
+[全体計画](PLAN.md)の段階2を具体化する。[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) は最初の1例をチームで再現できるところまでを目安とする。[Windows の最小試験](#windows-の最小試験)まで確認済み。LED 制御以降は計画段階。
 
 **最初の目標は、OS を知らない LED 制御の C 関数を Windows で試験し、その同じファイルで GR-SAKURA の D2 を点滅させること。** その後に μT-Kernel 3.0 の呼出しを加える。6例すべての完成や Python の導入を NT-Shell 着手の条件にはしない。
+
+## Windows の最小試験
+
+Issue #2 の試験は親の `tests/host/` だけをビルドする。子の初期化、CS+、基板は不要。
+
+初回の合格後は[テストを追加・削除する手順書](HOST-TESTS-GUIDE.md)で、最小試験のコピーを使って練習できる。
+
+### ツールの準備
+
+[WinLibs の配布ページ](https://github.com/brechtsanders/winlibs_mingw/releases/tag/11.5.0posix-12.0.0-ucrt-r1) から `winlibs-x86_64-posix-seh-gcc-11.5.0-mingw-w64ucrt-12.0.0-r1.zip` を取得し、任意の短いパスに展開する。確認した構成は MinGW-w64 12.0.0、GCC／G++ 11.5.0（x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1。Windows 11 の標準 DLL と UCRT に加え、試験実行には同梱の `libgcc_s_seh-1.dll`、`libstdc++-6.dll`、`libwinpthread-1.dll` が必要。bin を PATH の先頭に置き、ツールと DLL を同じ配布版から使う。
+
+親のルートで Windows PowerShell 5.1 を開き、端末ごとに次を実行する。入力するのは展開した mingw64 内の bin フォルダのパス。PATH の変更はこの端末だけに有効。
+
+```powershell
+$bin = Read-Host 'WinLibs の mingw64\bin のパス'
+$env:Path = "$bin;$env:Path"
+gcc -dumpmachine
+g++ -dumpmachine
+gcc --version
+g++ --version
+cmake --version
+ctest --version
+ninja --version
+```
+
+### 初回取得と実行
+
+初回はネット接続が必要。1行目の終了コード `$LASTEXITCODE` が 0 なら2行目に進む。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Setup-HostTests.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.ps1
+```
+
+通常は2行目だけを実行する。CMake が ZIP の SHA-256 を照合し、Ninja が Debug でビルドする。CTest の `host_smoke` が 1/1 合格し、`$LASTEXITCODE` が 0 なら成功。`ForwardTest.WritesValueOnce` が C++ から C の `forward_value(42)` を呼び、FFF の `write_value` が1回、引数 42 で呼ばれたことを確認する。FFF に同梱された旧版の gtest ヘッダを避けるため、FFF からは `fff.h` だけを取り出す。
+
+### オフライン再ビルド
+
+ツールと親のソースを用意し、生成物は `artifacts/host/cache/` の ZIP 2件だけを残せばよい。ネット接続なしで、未使用のビルド名を指定する。既定の `artifacts/host/builds/build/` は参照しない。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.ps1 -BuildName offline
+```
+
+`artifacts/host/builds/offline/` に展開・ビルドし、同じ1件が合格する。キャッシュ不足やハッシュ不一致では自動取得せず停止する。接続後に初回取得をやり直す。不一致が続く場合は配布物を調査し、確認せずにハッシュを書き換えない。
+
+### 依存の固定とライセンス
+
+取得・照合の共通設定は [dependencies.json](../tests/host/dependencies.json)。下表のリンクはコミットを指定した ZIP。各 ZIP のルートにある LICENSE を保持する。
+
+| 配布物 | 固定コミット | ZIP の SHA-256 |
+| --- | --- | --- |
+| [GoogleTest v1.15.2](https://codeload.github.com/google/googletest/zip/b514bdc898e2951020cbdca1304b75f5950d1f59) | `b514bdc898e2951020cbdca1304b75f5950d1f59` | `8c0ceafa3ea24bf78e3519b7846d99e76c45899aa4dac4d64e7dd62e495de9fd` |
+| [FFF v1.1](https://codeload.github.com/meekrosoft/fff/zip/7e09f07e5b262b1cc826189dc5057379e40ce886) | `7e09f07e5b262b1cc826189dc5057379e40ce886` | `be5b2b9fe4e15cda55cbbb7b9955ec842d16eb1f4b714de36749f0f960e3204d` |
+
+- [GoogleTest（BSD-3-Clause）](https://github.com/google/googletest/blob/b514bdc898e2951020cbdca1304b75f5950d1f59/LICENSE) のソース再配布では著作権表示、条件、免責を保持し、バイナリ再配布では同内容を添付文書などに掲載する。事前の書面許可なく Google Inc. や貢献者の名を製品の推奨・宣伝に使わない。
+- [FFF（MIT）](https://github.com/meekrosoft/fff/blob/7e09f07e5b262b1cc826189dc5057379e40ce886/LICENSE) の複製または重要部分には Michael Long の著作権表示と許諾表示を含める。免責を含む LICENSE 全文を添付する。
 
 ## 進め方と判定
 
@@ -88,7 +145,7 @@
 
 ## チーム向け構築手順の整備
 
-以下は実装時に用意する手順の仕様。コマンド名は仮称。
+以下は LED 制御を含むチーム向け手順の計画。最小試験の実行方法は[冒頭の手順](#windows-の最小試験)を参照。
 
 1. Windows で MinGW-w64（x86_64-w64-mingw32、GCC／G++ 11.5.0 を第一候補）、CMake／CTest 3.30.1、Ninja 1.12.1 を検証する。C と C++ の組、実行時 DLL、必要な C++ 規格を小さなビルドで確認する。配布元と入手可能な版を記録し、個人の PATH や e² studio の配置に依存させない。
 2. 親を `git clone --recurse-submodules` で取得し、指定した親の版に合わせて `git submodule update --init --recursive` を実行する。親子の HEAD と差分を記録する。

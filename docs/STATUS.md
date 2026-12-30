@@ -1,6 +1,25 @@
 # 作業状況
 
-更新日：2026-12-29
+更新日：2026-12-30
+
+## ホスト試験の main 統合前確認（2026-12-30）
+
+[PR #7](https://github.com/grace2riku/RX-mtkernel_3_lab/pull/7) で #2 の最小試験と #6 の手順書をまとめて扱う。親 main f6d8530 から作業ブランチ f592a36 までの3コミットを照合し、差分検査に合格。下記の WinLibs と Debug 設定で Test-Host.ps1 を再実行し、ForwardTest.WritesValueOnce は CTest 1/1 合格。子 lab/gr-sakura fd57318 に変更なし。
+
+## 最小試験の変更手順（2026-12-30）
+
+親 feature/issue-2-host-test-setup の 3352349 で VS Code の cmake.sourceDirectory を `${workspaceFolder}/tests/host` に変更し、プッシュした。JSON を解析し、親を起点に CMakeLists.txt を参照できることを確認。VS Code 画面での動作確認は未実施。子 lab/gr-sakura fd57318 は変更なし。
+
+[テスト開発手順書](HOST-TESTS-GUIDE.md)を作成し、検証後に[Issue #6](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/6)を起票。前回と同じ WinLibs、依存 ZIP、Debug 設定で artifacts/practice/ のコピーを使用した。既存ファイルへの 0 のケース追加・削除、別ファイルでの負数の検証・削除、C ファイルの追加・削除で GoogleTest は各回 1→2→1 件、CTest は毎回 1/1 合格。負数だけの選択実行と fake 定義の移動も合格。コピーの復元時に設定の書き戻しに失敗したため、元の CMakeLists.txt を再コピー。再ビルドと一覧表示で ForwardTest.WritesValueOnce の1件に戻ったことを確認した。ログは同フォルダの *.log。Issue #3〜#5 は未着手。
+
+## Windows の最小試験（2026-12-29）
+
+[Issue #2](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/2) の4条件をこの PC で確認。親 f6d8530 から feature/issue-2-host-test-setup を作成し、親の scripts/、tests/host/ の作業差分で実行。子 lab/gr-sakura fd57318 は変更なし。[構築手順・固定コミット・SHA-256・ライセンス](HOST-TESTS.md#windows-の最小試験)を記録した。
+
+- 環境診断では PATH 上にホスト C++ がなく、COM は代替照会で0件。Windows PowerShell 5.1 で WinLibs の bin を一時指定。MinGW-w64 12.0.0、GCC／G++ 11.5.0（x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1、GoogleTest v1.15.2、FFF v1.1 を採用。
+- 初回取得は Windows の証明書検証を使う Invoke-WebRequest で成功。キャッシュなしの通常実行は取得手順を表示して終了コード 1。FFF 同梱の旧 gtest との競合は fff.h だけを検索対象にして解消。Debug で forward.c は gcc -std=gnu11、forward_test.cpp は g++ -std=gnu++17。nm で両関数の C シンボル、objdump で DLL を確認。
+- CTest の host_smoke（ForwardTest.WritesValueOnce）は引数 42、呼出し1回で 1/1 合格。別フォルダに tests/host/、Test-Host.ps1 とキャッシュの ZIP 2件のみをコピーし、オフラインで新規ビルドして同じ 1/1 合格。ともに終了コード 0。ログは artifacts/host/build.log と artifacts/check2/offline.log。
+- #3 以降の LED 制御、XML と意図的な試験失敗の確認、RX ビルド、実機、別 PC での再現は未実施。
 
 ## PC 単体テストの方針（2026-12-29）
 
@@ -67,8 +86,8 @@ GitHub CLI 2.86.0 で yuji-katori/RX-mtkernel_3 から公開 Fork grace2riku/RX-
 | CC-RX | V3.08.00、ccrx/asrx/rlinkのファイルあり。ccrxの起動で版表示を確認。評価版で初回ビルド成功 |
 | CC-RXの場所 | `C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RX\V3.08.00\bin` |
 | e² studio | RA FSP 6.3.0付属版あり。RX用環境としては未確認 |
-| CMake／CTest／Ninja | e² studioのplugins下に実行ファイルあり。PATH上には未検出 |
-| PC用C/C++コンパイラ | PATH 外に MinGW-w64 あり。採用は未定 |
+| CMake／CTest／Ninja | ホスト試験では WinLibs 同梱の 3.30.1／3.30.1／1.12.1 を採用 |
+| PC用C/C++コンパイラ | WinLibs の MinGW-w64 12.0.0、GCC／G++ 11.5.0 を採用 |
 | Tera Term | 5.4.0のインストール登録あり |
 | Renesas Flash Programmer | V3.25等のインストール登録あり。接続・書込みは未確認 |
 | COMポート | Win32_SerialPort照会はアクセス拒否。.NET APIの照会は成功し、登録済みCOM名は0件。変換器・E1の接続状態は未確認 |
