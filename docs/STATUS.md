@@ -2,6 +2,14 @@
 
 更新日：2026-12-30
 
+## LED 制御の Windows 試験 #3（2026-12-30）
+
+[Issue #3](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/3) 。親 feature/issue-3-led-host-tests（基準 25807b2）で、子 lab/gr-sakura の [a0ada77](https://github.com/grace2riku/RX-mtkernel_3/commit/a0ada7742e36bd84064395ac19ec14bfaf6d795c) を参照。#4・#5 では #3 の完了コメントに記録する親のマージ SHA と、この子の版を使用する。
+
+- [実行手順と期待値](HOST-TESTS.md#led-試験の判定)の固定依存と WinLibs GCC／G++ 11.5.0、CMake／CTest 3.30.1、Ninja 1.12.1、Debug、Windows PowerShell 5.1、Test-Host.ps1 -BuildName issue3。既存 ZIP から新規ビルドし、led.c は GCC、led_test.cpp は G++ でコンパイル。
+- KeepsOffOnError の期待値を -8 に変え、host_led.xml に失敗1件、終了コード 8。GTEST_FILTER=ForwardTest.* で LED 0件、CTest で host_led の GTEST_OUTPUT を空にして XML 欠落を作り、各終了コード 1。復元後は別フォルダで XML 2件を確認。ForwardTest.WritesValueOnce と LedTest の TurnsOnThenOff、KeepsOffOnError、RetriesOnNextStep が合格（CTest 2/2、終了コード 0）。
+- CC-RX ビルド、実機、別 PC での再現は未実施。
+
 ## 開発手順 #10（2026-12-30）
 
 [GitHub の Issue・Pull Request テンプレートを整備する](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/10)。機能・不具合・文書の Issue フォーム、PR テンプレート、API 記入手順を追加。 PyYAML 6.0.3 で構文、重複キー、ID、必須欄を検査し、PR 項目と文書リンクを確認。GitHub 作成画面の表示は未確認。 Windows の既存 WinLibs・Debug で Test-Host.ps1 は CTest 1/1 合格。子 fd57318 に変更なし。

@@ -1,12 +1,12 @@
 # GoogleTest＋FFF 導入計画
 
-[全体計画](PLAN.md)の段階2を具体化する。[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) は最初の1例をチームで再現できるところまでを目安とする。[Windows の最小試験](#windows-の最小試験)まで確認済み。LED 制御以降は計画段階。
+[全体計画](PLAN.md)の段階2を具体化する。[Issue #1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1) は最初の1例をチームで再現できるところまでを目安とする。[Windows の最小試験](#windows-の最小試験)と LED 制御の Windows 試験を確認済み。実機への組込みは #4 で扱う。
 
 **最初の目標は、OS を知らない LED 制御の C 関数を Windows で試験し、その同じファイルで GR-SAKURA の D2 を点滅させること。** その後に μT-Kernel 3.0 の呼出しを加える。6例すべての完成や Python の導入を NT-Shell 着手の条件にはしない。
 
 ## Windows の最小試験
 
-Issue #2 の試験は親の `tests/host/` だけをビルドする。子の初期化、CS+、基板は不要。
+親の最小試験（#2）と子の LED 制御（#3）を一緒にビルドする。CS+ と基板は不要。公開後に別 PC で再現する場合は、#3 統合時の親を新しく取得し、親のルートで `git submodule update --init` を実行する。`git rev-parse HEAD` と `git submodule status` を記録し、子の SHA が `git ls-tree HEAD RX-mtkernel_3` と一致することを確認する。
 
 初回の合格後は[テストを追加・削除する手順書](HOST-TESTS-GUIDE.md)で、最小試験のコピーを使って練習できる。
 
@@ -37,17 +37,31 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Setup-Host
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.ps1
 ```
 
-通常は2行目だけを実行する。CMake が ZIP の SHA-256 を照合し、Ninja が Debug でビルドする。CTest の `host_smoke` が 1/1 合格し、`$LASTEXITCODE` が 0 なら成功。`ForwardTest.WritesValueOnce` が C++ から C の `forward_value(42)` を呼び、FFF の `write_value` が1回、引数 42 で呼ばれたことを確認する。FFF に同梱された旧版の gtest ヘッダを避けるため、FFF からは `fff.h` だけを取り出す。
+通常は2行目だけを実行する。CMake が ZIP の SHA-256 を照合し、Ninja が Debug でビルドする。CTest の `host_smoke` と `host_led` が 2/2 合格し、`$LASTEXITCODE` が 0 なら成功。`ForwardTest.WritesValueOnce` が C++ から C の `forward_value(42)` を呼び、FFF の `write_value` が1回、引数 42 で呼ばれたことを確認する。FFF に同梱された旧版の gtest ヘッダを避けるため、FFF からは `fff.h` だけを取り出す。
+
+### LED 試験の判定
+
+`host_led` は子の `mtkernel_3/kernel/usermain/app/led.c` を C としてビルドする。各ケースは新しい消灯状態で始め、FFF の fake と履歴をリセットする。#4 でも同じ led.c と led.h を使い、実出力を消灯にそろえてから開始する。
+
+| LedTest のケース | led_write の戻り値 | 要求順 | 各 step 後の状態 |
+| --- | --- | --- | --- |
+| TurnsOnThenOff | 0, 0 | 点灯、消灯 | 点灯、消灯 |
+| KeepsOffOnError | -7 | 点灯 | 消灯 |
+| RetriesOnNextStep | -5, 0 | 点灯、点灯 | 消灯、点灯 |
+
+各 step の戻り値は led_write と同じ。表示された `artifacts/host/results/<GUID>/` の host_smoke.xml（1件）と host_led.xml（3件）で failures がともに 0 であることを確認する。実行ごとに別フォルダを使う。
+
+失敗を再現するには `tests/host/led_test.cpp` の `EXPECT_EQ(-7, led_step(&state))` の期待値だけを -8 に変えて再実行する。終了コードが非ゼロで host_led.xml の KeepsOffOnError に failure があることを確認し、-7 に戻して再実行する。新しい XML で全4件合格を確認する。
 
 ### オフライン再ビルド
 
-ツールと親のソースを用意し、生成物は `artifacts/host/cache/` の ZIP 2件だけを残せばよい。ネット接続なしで、未使用のビルド名を指定する。既定の `artifacts/host/builds/build/` は参照しない。
+ツールと親子のソースを用意し、生成物は `artifacts/host/cache/` の ZIP 2件だけを残せばよい。ネット接続なしで、未使用のビルド名を指定する。既定の `artifacts/host/builds/build/` は参照しない。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.ps1 -BuildName offline
 ```
 
-`artifacts/host/builds/offline/` に展開・ビルドし、同じ1件が合格する。キャッシュ不足やハッシュ不一致では自動取得せず停止する。接続後に初回取得をやり直す。不一致が続く場合は配布物を調査し、確認せずにハッシュを書き換えない。
+`artifacts/host/builds/offline/` に展開・ビルドし、同じ4ケースが合格する。キャッシュ不足やハッシュ不一致では自動取得せず停止する。接続後に初回取得をやり直す。不一致が続く場合は配布物を調査し、確認せずにハッシュを書き換えない。
 
 ### 依存の固定とライセンス
 
