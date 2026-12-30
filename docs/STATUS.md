@@ -2,6 +2,10 @@
 
 更新日：2026-12-30
 
+## 開発手順 #9（2026-12-30）
+
+[Codex Skills で Issue の開始・完了・状況確認を定型化する](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/9)。開始・完了・状況確認の Skill と読み取り専用の親子診断を追加。 Python 3.12.14、PyYAML 6.0.3 で quick_validate 3件とリンクを確認。PowerShell 5.1 で HEAD・子の版と実行前後の差分を照合。新規セッションでの自動選択は未確認。 Windows の既存 WinLibs・Debug で Test-Host.ps1 は CTest 1/1 合格。子 fd57318 に変更なし。
+
 ## 開発手順 #8（2026-12-30）
 
 [標準開発フローの策定](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/8)。[標準開発手順](DEVELOPMENT-FLOW.md)と AGENTS.md に依頼の範囲、親子の保存順、PR、再開と完了の判定を記載。 文書リンクと差分を検査。 Windows の既存 WinLibs・Debug で Test-Host.ps1 は CTest 1/1 合格。子 fd57318 に変更なし。

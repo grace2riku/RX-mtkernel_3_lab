@@ -11,12 +11,14 @@
 ## 作業を始めるとき
 
 1. このファイル、`docs/STATUS.md`、対象テーマの文書を読む。
-2. `scripts/Check-Environment.ps1` で必要なツールと接続状況を確認する。
+2. `scripts/Check-Environment.ps1` で必要なツールと接続状況を確認する。読み取り専用の状況照会ではログを作らず `scripts/Check-DevelopmentState.ps1` を使う。
 3. 直下の `RX-mtkernel_3/` は Fork の submodule。子の origin は grace2riku、upstream は yuji-katori。編集前に作業ブランチを確認し、公開時は子を Fork に push してから親に参照を記録する。手順は `docs/WORKFLOW.md` を参照。クローン後はその中のAGENTS.mdも確認する。
 4. ソースの変更前に、そのリポジトリの `git status --short --branch`、origin、HEADを確認する。ユーザーの変更を保持する。
 5. 取得コミット、ツール版、ビルド条件、確認結果を記録する。実行していない確認は「未実施」とする。
 
 ## 標準開発フロー
+
+依頼に合わせて `$issue-start`（着手）、`$issue-finish`（完了処理）、`$issue-status`（状況確認）を使う。自動検出されない場合は `.agents/skills/<名前>/SKILL.md` を直接読む。
 
 - 親では [標準開発手順](docs/DEVELOPMENT-FLOW.md) に従う。状況確認は読み取りのみ。着手時は既存 Issue・PR と依存を確認し、最新 main から `種類/issue-N-短い英語名` で分岐する。再開時は既存ブランチを使う。
 - 「完了処理」の依頼では検証と記録、対象だけのコミット・プッシュ、PR、マージ、親の main 復帰と同期、再検証まで進める。全条件を満たしてから Issue を閉じる。依頼された停止位置を優先し、失敗時は未完了の段階を報告する。
