@@ -6,7 +6,7 @@
 
 ## Windows の最小試験
 
-親の最小試験（#2）と子の LED 制御（#3）を一緒にビルドする。CS+ と基板は不要。公開後に別 PC で再現する場合は、#3 統合時の親を新しく取得し、親のルートで `git submodule update --init` を実行する。`git rev-parse HEAD` と `git submodule status` を記録し、子の SHA が `git ls-tree HEAD RX-mtkernel_3` と一致することを確認する。
+親の最小試験（#2）と子の LED 制御（#3）を一緒にビルドする。CS+ と基板は不要。別 PC で比較する場合は [LED 単体テストの再現手順（#5）](LED-REPRODUCTION.md) の親子の版を使う。
 
 初回の合格後は[テストを追加・削除する手順書](HOST-TESTS-GUIDE.md)で、最小試験のコピーを使って練習できる。
 

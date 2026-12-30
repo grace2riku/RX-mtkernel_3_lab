@@ -2,6 +2,18 @@
 
 更新日：2026-12-30
 
+## LED 単体テストの別 PC 再現 #5（2026-12-30、同一 PC の別ディレクトリで合格）
+
+[Issue #5](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/5) の前提 #3 は完了済み。親 docs/issue-5-led-reproduction で[再現手順と比較基準](LED-REPRODUCTION.md)を作成した。
+
+- この PC で親を新規クローンし、親 a800d8fbc0252f790d4ace3c54b6cb7d0781f6fb、子 3ac7535be98d93e302456bd3be69d2aca57fb207 を使用。Windows PowerShell 5.1.26100.10248、Git 2.52.0.windows.1、WinLibs GCC／G++ 11.5.0（x86_64-w64-mingw32）、CMake／CTest 3.30.1、Ninja 1.12.1、Debug。
+- Setup-HostTests.ps1 で依存 ZIP 2件を初回取得・照合し終了コード 0。Test-Host.ps1 の first と、Setup を再実行せず別のビルド先を使った cached はともに終了コード 0。CTest は host_smoke と host_led の 2/2 合格。XML は最小試験 1 件、LED 3 件が全件合格し、両回の名前・件数・合否が一致した。
+- 別 PC で枠ごとにコピーできるように再現手順を5つに分割した。Windows PowerShell 5.1 で全枠を構文確認し、この PC で版の照合、ツール確認、XML 表示、新しいビルド先を使う手順 5 を確認した。ネットワーク接続中に CTest 2/2 合格、終了コード 0。
+
+- 利用者の実行ログを照合した。この PC の別ディレクトリに新規クローンし、上記と同じ親子の版・ツール版で依存を初回取得。初回とキャッシュを使った新規ビルドはともに終了コード 0、CTest 2/2 合格。各回の別々の XML で全4件が run / completed、failures・errors・disabled はすべて 0。基準と名前・件数・合否が一致した。この2回はネットワーク接続中に実行した。
+- その後、利用者が同じ PC でネットワークを切断して手順 5 を再実行。依存キャッシュを使い、新しいビルド先で Ninja 全10工程が完了。終了コード 0、CTest 2/2 合格（0.36 秒）。今回の XML で host_smoke 1 件と host_led 3 件がすべて run / completed、failures・errors・disabled はすべて 0。オンライン初回とテスト名・件数・合否が一致した。
+- 利用者の報告では別 PC はウイルス対策ソフトの影響で実行を完了できなかった。別 Windows PC での初回実行、ネットワーク切断後の新規ビルド、両 PC の結果比較が残る。
+
 ## GR-SAKURA への LED 制御の組込み #4（2026-12-30、実機試験合格）
 
 [Issue #4](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/4)。前提 #3 は親 b441939 で統合済み。親 feature/issue-4-gr-sakura-led（基準 aeaf7c5）、子 lab/gr-sakura（[3ac7535](https://github.com/grace2riku/RX-mtkernel_3/commit/3ac7535be98d93e302456bd3be69d2aca57fb207)）。基準タグ gr-sakura-led-v1 の子 fd57318 のタスクと CMT2 を維持。#3（子 a0ada77）で追加した kernel/usermain/app/led.c と led.h は変更していない。
