@@ -2,6 +2,10 @@
 
 更新日：2026-12-30
 
+## 開発手順 #10（2026-12-30）
+
+[GitHub の Issue・Pull Request テンプレートを整備する](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/10)。機能・不具合・文書の Issue フォーム、PR テンプレート、API 記入手順を追加。 PyYAML 6.0.3 で構文、重複キー、ID、必須欄を検査し、PR 項目と文書リンクを確認。GitHub 作成画面の表示は未確認。 Windows の既存 WinLibs・Debug で Test-Host.ps1 は CTest 1/1 合格。子 fd57318 に変更なし。
+
 ## 開発手順 #9（2026-12-30）
 
 [Codex Skills で Issue の開始・完了・状況確認を定型化する](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/9)。開始・完了・状況確認の Skill と読み取り専用の親子診断を追加。 Python 3.12.14、PyYAML 6.0.3 で quick_validate 3件とリンクを確認。PowerShell 5.1 で HEAD・子の版と実行前後の差分を照合。新規セッションでの自動選択は未確認。 Windows の既存 WinLibs・Debug で Test-Host.ps1 は CTest 1/1 合格。子 fd57318 に変更なし。

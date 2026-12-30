@@ -24,6 +24,15 @@
 
 親のルートから `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Check-DevelopmentState.ps1` でローカルだけを照会できる。Clean は未追跡ファイルも含む。ChildMatches は親 HEAD に記録した版との比較。Branch の追跡情報は最後の取得時点なので、公開先の最新状態は GitHub で照合する。
 
+## GitHub に記録する項目
+
+起票時は[機能追加・改善](../.github/ISSUE_TEMPLATE/feature.yml)、[不具合報告](../.github/ISSUE_TEMPLATE/bug.yml)、[文書・手順書](../.github/ISSUE_TEMPLATE/documentation.yml)から選ぶ。実装後は [PR テンプレート](../.github/pull_request_template.md)を使う。書式は [GitHub の Issue Forms 仕様](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)を参照。
+
+Codex の GitHub 連携や API で作成するときは、送信前に該当するテンプレートを読み、本文を明示的に作る。
+
+- Issue は各入力欄の label を Markdown 見出しにし、必須項目を埋める。完了条件は `- [ ]` のチェックリストとする。前提がなければ関連欄は省略できる。
+- PR は見出しとチェック項目を保ち、説明コメントを実際の結果で置き換える。該当しない項目には理由を書く。未検証を合格扱いしない。作成後は番号・本文・対象ブランチを照合する。
+
 ## 着手
 
 1. **Issue を確定する。** GitHub 連携で親の open・closed 両方と関連 PR を検索する。番号、目的、前提、対象外、完了条件を確認する。新規作業で起票も依頼されていれば作成する。既に完了した項目を再実行しない。
