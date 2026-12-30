@@ -2,13 +2,16 @@
 
 更新日：2026-12-30
 
-## main の保護 #12（2026-12-30、着手）
+## main の保護 #12（2026-12-30、有効化）
 
 [Issue #12](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/12) の前提 #11 は完了。親 chore/issue-12-main-ruleset の基準は b9a710ac7b15e270c68d70edfd0451b465b83207、子は 3ac7535be98d93e302456bd3be69d2aca57fb207。子の変更なし。
 
-- 公開リポジトリで管理権限を確認。main は protected=false、Rulesets は 0 件。[基準版の Windows host tests](https://github.com/grace2riku/RX-mtkernel_3_lab/actions/runs/52763614780/job/163310336952) は成功。[単独開発向けの設定案・検証・復旧手順](MAIN-RULESET.md)を作成した。
+- 公開リポジトリで管理権限を確認。適用前の main は protected=false、Rulesets は 0 件。[基準版の Windows host tests](https://github.com/grace2riku/RX-mtkernel_3_lab/actions/runs/52763614780/job/163310336952) は成功。[単独開発向けの設定・検証・復旧手順](MAIN-RULESET.md)を作成した。
 - Windows PowerShell 5.1、WinLibs GCC／G++ 11.5.0、CMake／CTest 3.30.1、Ninja 1.12.1、Debug。Test-Host.ps1 -BuildName issue12 は終了 0、CTest 2/2。host_smoke の ForwardTest.WritesValueOnce と host_led の LedTest.TurnsOnThenOff、KeepsOffOnError、RetriesOnNextStep が合格。
-- 完了処理で手順書に LED の具体例を追加し、同じ条件で -BuildName issue12finish を実行。全 4 件合格、終了 0。Ruleset の有効化、PR での失敗時のマージ拒否・復元後のマージ可否確認は未実施。CC-RX ビルド・実機試験は未実施。
+- 完了処理で手順書に LED の具体例を追加し、同じ条件で -BuildName issue12finish を実行。全 4 件合格、終了 0。CC-RX ビルド・実機試験は未実施。
+- 利用者の依頼で親 main のみに [main-pr-host-tests](https://github.com/grace2riku/RX-mtkernel_3_lab/rules/30898957) を適用。例外なし、PR 必須、承認 0 件、最新化と GitHub Actions の Windows host tests 必須、削除と強制 push 禁止。適用ルールを API で再取得し、[PR #20](https://github.com/grace2riku/RX-mtkernel_3_lab/pull/20) の 13d5575 が成功・マージ可能（clean）であることを確認。
+- a02574da2ebaeaa10db3382503e647ee55a2f58b で期待値だけを -8 に変更。ローカル終了 8、[Actions 失敗](https://github.com/grace2riku/RX-mtkernel_3_lab/actions/runs/52769633260)（ステップ終了 1）。いずれも LedTest.KeepsOffOnError だけが失敗。PR の mergeable_state は実行中・失敗後とも blocked。失敗版でマージ操作は行っていない。
+- f36009cb98b80d30bab8268a3ae98eda2fcabf0f で期待値を -7 に復元。13d5575 と差分なし。ローカル全 4 件合格、終了 0。[Actions 成功](https://github.com/grace2riku/RX-mtkernel_3_lab/actions/runs/52769852794) 後に blocked から clean に戻り、追加承認なしでマージ可能になった。
 
 ## LED 単体テストの別 PC 再現 #5（2026-12-30、同一 PC の別ディレクトリで合格）
 

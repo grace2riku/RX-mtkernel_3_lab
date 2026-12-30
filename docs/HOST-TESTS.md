@@ -77,7 +77,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.
 
 ## GitHub Actions での確認
 
-[Host tests](../.github/workflows/windows-host.yml) は main 宛ての PR と main への push で動く。必須チェック候補はジョブ名 `Windows host tests`。ブランチ保護の設定は別途行う。
+[Host tests](../.github/workflows/windows-host.yml) は main 宛ての PR と main への push で動く。[main の保護設定](MAIN-RULESET.md) でジョブ `Windows host tests` を必須にしている。失敗したらログで原因を確認し、同じ PR の作業ブランチに修正を送る。
 
 Windows Server 2022 の Windows PowerShell で、親に記録した子を取得し、[WinLibs の公開 SHA-256](https://github.com/brechtsanders/winlibs_mingw/releases/download/11.5.0posix-12.0.0-ucrt-r1/winlibs-x86_64-posix-seh-gcc-11.5.0-mingw-w64ucrt-12.0.0-r1.zip.sha256) から転記した固定値と配布 ZIP を照合して展開する。Setup-HostTests.ps1 で GoogleTest と FFF を取得・照合し、Test-Host.ps1 -BuildName ci で Debug ビルドと CTest、XML 検査を実行する。
 

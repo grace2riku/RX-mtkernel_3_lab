@@ -1,12 +1,12 @@
-# main の保護設定案と検証手順
+# main の保護設定と検証手順
 
-[Issue #12](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/12) の対象は親の `main` のみ。2026-12-30 時点で設定は未適用。[標準開発手順](DEVELOPMENT-FLOW.md) に従い、保護設定の変更は別途依頼を受けて行う。
+[Issue #12](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/12) の対象は親の `main` のみ。2026-12-30 に [main-pr-host-tests](https://github.com/grace2riku/RX-mtkernel_3_lab/rules/30898957) を有効化した。[標準開発手順](DEVELOPMENT-FLOW.md) に従い、保護設定の変更は別途依頼を受けて行う。
 
 ## 何を防ぐのか
 
 GitHub Rulesets は、指定したブランチを更新するための条件を GitHub 側でまとめて管理する機能。例えば LED 制御を修正して、エラー時にも LED が点灯するようになったとする。GitHub Actions が単体テストの失敗を報告しても、チェックを必須にしていなければ、そのまま main に取り込めてしまう。
 
-今回の設定を有効にすると、次の流れになる。
+変更を main に取り込む流れは次のとおり。
 
 1. 作業ブランチに変更を送り、main に取り込むための申請（プルリクエスト、以下 PR）を作る。main への直接の書き込みは GitHub が拒否する。
 2. GitHub Actions が Windows 上で単体テストを実行する。実行中や失敗時は GitHub が取り込み（マージ）を止める。
@@ -14,15 +14,15 @@ GitHub Rulesets は、指定したブランチを更新するための条件を 
 
 この仕組みで確認できるのは、登録した試験の範囲まで。例えば GR-SAKURA の実際の LED が点灯するかどうかは、引き続き実機で確認する。
 
-## 設定前の確認
+## 適用前の状態
 
 親は個人所有の公開リポジトリで、GitHub 連携の権限と所有者の権限はともに admin。公開リポジトリでは GitHub Free でもブランチの Rulesets を使える。[GitHub の利用条件と管理権限](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 
-公開 API で [Rulesets 一覧](https://api.github.com/repos/grace2riku/RX-mtkernel_3_lab/rulesets) と [main に適用中のルール](https://api.github.com/repos/grace2riku/RX-mtkernel_3_lab/rules/branches/main) はいずれも空だった。適用直前に Settings → Branches で従来の保護設定も確認する。複数の規則が重なると厳しい条件が残るため、既存設定と復旧用の値を控える。
+適用前に公開 API で [Rulesets 一覧](https://api.github.com/repos/grace2riku/RX-mtkernel_3_lab/rulesets) と [main に適用中のルール](https://api.github.com/repos/grace2riku/RX-mtkernel_3_lab/rules/branches/main) はいずれも空だった。当時の main は `protected=false` だった。複数の規則が重なると厳しい条件が残るため、既存設定と復旧用の値を控える。
 
-## 単独開発用の設定案
+## 単独開発用の設定
 
-[Settings → Rules → Rulesets](https://github.com/grace2riku/RX-mtkernel_3_lab/settings/rules) で New branch ruleset を選び、次の値を確認してから有効にする。
+[Settings → Rules → Rulesets](https://github.com/grace2riku/RX-mtkernel_3_lab/settings/rules) で `main-pr-host-tests` を開くと、次の設定を確認できる。
 
 | 項目 | 設定と理由 |
 | --- | --- |
@@ -35,7 +35,7 @@ GitHub Rulesets は、指定したブランチを更新するための条件を 
 
 チェック候補が出ない場合は main 宛て PR でジョブを実行し、実際の名前と送信元を照合してから登録する。ジョブを改名するときも必須チェックの切替を計画する。[GitHub のルール一覧](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 
-## 有効化後の検証（未実施）
+## 有効化後の検証手順
 
 1. main の適用ルールを再取得し、PR 必須、承認数、チェック名、送信元、最新化要件を照合する。直接 push による試験は行わない。
 2. 公開を依頼された検証用の通常 PR で、[KeepsOffOnError](../tests/host/led_test.cpp) の期待値だけを一時的に `-7` から `-8` に変える。競合や Draft など別の阻止要因がない状態で、当該試験の失敗と必須チェックによるマージ不可の表示を確認する。失敗版はマージしない。
