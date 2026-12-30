@@ -14,6 +14,16 @@
 
 「プッシュまで」「PR 作成まで」などの指定を優先する。確認の質問や手順の説明は公開の依頼に含めない。実機書込み・消去、保護設定の変更、ブランチ削除は別の依頼で扱う。
 
+## Codex への依頼
+
+自然な日本語でも、次のように Skill 名を付けてもよい。N を対象番号に置き換える。
+
+- [開始](../.agents/skills/issue-start/SKILL.md)　`$issue-start Issue #N に着手してください`
+- [状況確認](../.agents/skills/issue-status/SKILL.md)　`$issue-status Issue #N の進捗を教えてください`
+- [完了](../.agents/skills/issue-finish/SKILL.md)　`$issue-finish Issue #N の完了処理をしてください`
+
+親のルートから `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Check-DevelopmentState.ps1` でローカルだけを照会できる。Clean は未追跡ファイルも含む。ChildMatches は親 HEAD に記録した版との比較。Branch の追跡情報は最後の取得時点なので、公開先の最新状態は GitHub で照合する。
+
 ## 着手
 
 1. **Issue を確定する。** GitHub 連携で親の open・closed 両方と関連 PR を検索する。番号、目的、前提、対象外、完了条件を確認する。新規作業で起票も依頼されていれば作成する。既に完了した項目を再実行しない。
