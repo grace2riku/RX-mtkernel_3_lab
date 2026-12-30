@@ -2,6 +2,10 @@
 
 更新日：2026-12-30
 
+## ホスト試験の main 統合前確認（2026-12-30）
+
+[PR #7](https://github.com/grace2riku/RX-mtkernel_3_lab/pull/7) で #2 の最小試験と #6 の手順書をまとめて扱う。親 main f6d8530 から作業ブランチ f592a36 までの3コミットを照合し、差分検査に合格。下記の WinLibs と Debug 設定で Test-Host.ps1 を再実行し、ForwardTest.WritesValueOnce は CTest 1/1 合格。子 lab/gr-sakura fd57318 に変更なし。
+
 ## 最小試験の変更手順（2026-12-30）
 
 親 feature/issue-2-host-test-setup の 3352349 で VS Code の cmake.sourceDirectory を `${workspaceFolder}/tests/host` に変更し、プッシュした。JSON を解析し、親を起点に CMakeLists.txt を参照できることを確認。VS Code 画面での動作確認は未実施。子 lab/gr-sakura fd57318 は変更なし。
