@@ -75,6 +75,16 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.
 - [GoogleTest（BSD-3-Clause）](https://github.com/google/googletest/blob/b514bdc898e2951020cbdca1304b75f5950d1f59/LICENSE) のソース再配布では著作権表示、条件、免責を保持し、バイナリ再配布では同内容を添付文書などに掲載する。事前の書面許可なく Google Inc. や貢献者の名を製品の推奨・宣伝に使わない。
 - [FFF（MIT）](https://github.com/meekrosoft/fff/blob/7e09f07e5b262b1cc826189dc5057379e40ce886/LICENSE) の複製または重要部分には Michael Long の著作権表示と許諾表示を含める。免責を含む LICENSE 全文を添付する。
 
+## GitHub Actions での確認
+
+[Host tests](../.github/workflows/windows-host.yml) は main 宛ての PR と main への push で動く。必須チェック候補はジョブ名 `Windows host tests`。ブランチ保護の設定は別途行う。
+
+Windows Server 2022 の Windows PowerShell で、親に記録した子を取得し、[WinLibs の公開 SHA-256](https://github.com/brechtsanders/winlibs_mingw/releases/download/11.5.0posix-12.0.0-ucrt-r1/winlibs-x86_64-posix-seh-gcc-11.5.0-mingw-w64ucrt-12.0.0-r1.zip.sha256) から転記した固定値と配布 ZIP を照合して展開する。Setup-HostTests.ps1 で GoogleTest と FFF を取得・照合し、Test-Host.ps1 -BuildName ci で Debug ビルドと CTest、XML 検査を実行する。
+
+PR の Checks から実行を開き、失敗時は最初に失敗したステップを確認する。試験後は成否にかかわらず Artifacts の `windows-host-results` に host_smoke.xml、host_led.xml と CTest の LastTest.log などを保存する。試験開始前に失敗してファイルがない場合はステップのログを参照する。
+
+CI で失敗の伝播を確認するには、検証用ブランチだけで KeepsOffOnError の期待値を -7 から -8 に変更し、ジョブの失敗と XML の失敗 1 件を確認する。期待値を戻して同じチェックの成功を確認する。CC-RX ビルド、GR-SAKURA の D2 点滅、割込み・スケジューリング・時間精度は別途ターゲット環境で確認する。
+
 ## 進め方と判定
 
 | 段階 | 作るもの | 次に進める条件 |
