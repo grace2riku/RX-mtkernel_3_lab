@@ -13,6 +13,13 @@ enable_testing()
 add_executable(host_smoke forward.c forward_test.cpp)
 # FFF 同梱の古い gtest/ を検索対象に含めない。
 configure_file("${fff_SOURCE_DIR}/fff.h" include/fff.h COPYONLY)
-target_include_directories(host_smoke PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/include")
-target_link_libraries(host_smoke PRIVATE GTest::gtest_main)
-add_test(NAME host_smoke COMMAND host_smoke)
+
+set(app "${CMAKE_CURRENT_SOURCE_DIR}/../../RX-mtkernel_3/mtkernel_3/kernel/usermain/app")
+add_executable(host_led "${app}/led.c" led_test.cpp)
+target_include_directories(host_led PRIVATE "${app}")
+
+foreach(target host_smoke host_led)
+    target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/include")
+    target_link_libraries(${target} PRIVATE GTest::gtest_main)
+    add_test(NAME ${target} COMMAND ${target})
+endforeach()

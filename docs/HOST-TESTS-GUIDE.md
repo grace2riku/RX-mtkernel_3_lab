@@ -20,8 +20,9 @@ $ErrorActionPreference='Stop'
 $lab = 'artifacts/practice-01'
 if (Test-Path $lab) { throw '練習用フォルダは既にあります。' }
 New-Item -ItemType Directory "$lab/tests","$lab/scripts","$lab/artifacts/host/cache" | Out-Null
-Copy-Item tests/host "$lab/tests" -Recurse
-Copy-Item scripts/Test-Host.ps1 "$lab/scripts"
+git archive --format=zip --output="$lab/practice.zip" a0d661e -- tests/host scripts/Test-Host.ps1
+if ($LASTEXITCODE) { throw '親の履歴に a0d661e が必要です。' }
+Expand-Archive "$lab/practice.zip" -DestinationPath $lab
 Copy-Item artifacts/host/cache/*.zip "$lab/artifacts/host/cache"
 Set-Location $lab
 function Invoke-HostPractice {

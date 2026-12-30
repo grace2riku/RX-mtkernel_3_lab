@@ -19,5 +19,26 @@ foreach ($compiler in 'gcc.exe', 'g++.exe') {
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 & cmake.exe --build $build --verbose
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-& ctest.exe --test-dir $build --no-tests=error --verbose
-exit $LASTEXITCODE
+
+$results = New-Item -ItemType Directory "$PSScriptRoot/../artifacts/host/results/$([guid]::NewGuid())"
+Write-Host "GoogleTest XML  $($results.FullName)"
+$previousOutput = $env:GTEST_OUTPUT
+try {
+    $env:GTEST_OUTPUT = "xml:$($results.FullName)\"
+    & ctest.exe --test-dir $build --no-tests=error --verbose
+    $code = $LASTEXITCODE
+} finally {
+    $env:GTEST_OUTPUT = $previousOutput
+}
+
+foreach ($name in 'host_smoke', 'host_led') {
+    $file = Join-Path $results.FullName "$name.xml"
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        throw "試験結果がありません。$file"
+    }
+    [xml]$report = Get-Content -LiteralPath $file -Raw -Encoding UTF8
+    if ($report.SelectNodes('/testsuites/testsuite/testcase[@status="run"]').Count -eq 0) {
+        throw "実行した試験が0件です。$file"
+    }
+}
+exit $code
