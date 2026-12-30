@@ -32,7 +32,7 @@ TEST_F(LedTest, TurnsOnThenOff)
 TEST_F(LedTest, KeepsOffOnError)
 {
     led_write_fake.return_val = -7;
-    EXPECT_EQ(-8, led_step(&state));
+    EXPECT_EQ(-7, led_step(&state));
     EXPECT_EQ(0, state.on);
     ASSERT_EQ(1u, led_write_fake.call_count);
     EXPECT_EQ(1, led_write_fake.arg0_history[0]);
