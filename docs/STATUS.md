@@ -2,6 +2,14 @@
 
 更新日：2026-12-30
 
+## main の保護 #12（2026-12-30、着手）
+
+[Issue #12](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/12) の前提 #11 は完了。親 chore/issue-12-main-ruleset の基準は b9a710ac7b15e270c68d70edfd0451b465b83207、子は 3ac7535be98d93e302456bd3be69d2aca57fb207。子の変更なし。
+
+- 公開リポジトリで管理権限を確認。main は protected=false、Rulesets は 0 件。[基準版の Windows host tests](https://github.com/grace2riku/RX-mtkernel_3_lab/actions/runs/52763614780/job/163310336952) は成功。[単独開発向けの設定案・検証・復旧手順](MAIN-RULESET.md)を作成した。
+- Windows PowerShell 5.1、WinLibs GCC／G++ 11.5.0、CMake／CTest 3.30.1、Ninja 1.12.1、Debug。Test-Host.ps1 -BuildName issue12 は終了 0、CTest 2/2。host_smoke の ForwardTest.WritesValueOnce と host_led の LedTest.TurnsOnThenOff、KeepsOffOnError、RetriesOnNextStep が合格。
+- 完了処理で手順書に LED の具体例を追加し、同じ条件で -BuildName issue12finish を実行。全 4 件合格、終了 0。Ruleset の有効化、PR での失敗時のマージ拒否・復元後のマージ可否確認は未実施。CC-RX ビルド・実機試験は未実施。
+
 ## LED 単体テストの別 PC 再現 #5（2026-12-30、同一 PC の別ディレクトリで合格）
 
 [Issue #5](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/5) の前提 #3 は完了済み。親 docs/issue-5-led-reproduction で[再現手順と比較基準](LED-REPRODUCTION.md)を作成した。
