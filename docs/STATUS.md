@@ -1,6 +1,16 @@
 # 作業状況
 
-更新日：2026-12-30
+更新日：2026-12-31
+
+## NT-Shell 前のホスト試験計画 [#34](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/34)（2026-12-31、文書整備）
+
+親 docs/issue-34-host-test-plan の基準は fa2f9f9088ffb20c59bcf17e2e60c25ffd62b7b3、子は 3ac7535be98d93e302456bd3be69d2aca57fb207。子の変更なし。
+
+- [実験計画](PLAN.md)、[ホスト試験計画](HOST-TESTS.md)、AGENTS.md、README.md の推奨順を照合した。最小環境の次は A の5例、B の6例、NT-Shell、性能調査、RX630 移植。既存 LED の Windows・実機確認と、未完了の別 PC 再現 #5 を分けた。
+- 旧「2D」「例3〜6」と「NT-Shell」を検索し、旧例は対応表に整理した。親 #21・#22 と個別 #23〜#33 のリンク先で題材・観点・完了条件を照合。相対リンクのファイル存在確認と git diff --check は合格。
+- Windows PowerShell 5.1、WinLibs GCC／G++ 11.5.0、CMake／CTest 3.30.1、Ninja 1.12.1、Debug。Test-Host.ps1 -BuildName issue34 は終了 0。CTest は host_smoke・host_led の 2/2 合格。XML で ForwardTest.WritesValueOnce、LedTest.TurnsOnThenOff、LedTest.KeepsOffOnError、LedTest.RetriesOnNextStep の全4件を確認した。
+- 完了処理で同じ条件の Test-Host.ps1 -BuildName issue34finish を実行。CTest 2/2、上記4件が合格し、終了コードは 0。
+- 今回は親の文書のみ。新規11例の実装・試験、別 PC 再現、CC-RX ビルド、実機操作は未実施。CI は PR で確認する。
 
 ## main の保護 #12（2026-12-30、有効化）
 
