@@ -1,0 +1,55 @@
+name: 不具合報告
+description: 再現条件と期待値との差を記録する
+body:
+  - type: markdown
+    attributes:
+      value: 既存 Issue と重複しないか確認し、認証情報、個人のパス、機器の個体情報は除いてください。
+  - type: textarea
+    id: environment
+    attributes:
+      label: 発生環境
+      description: 親子の版、ツールの版、対象基板や構成
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 初期状態、操作、入力、発生頻度
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: 期待した結果と実際の結果
+      description: 期待値と観測値を分け、必要なログだけを抜粋
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 対象範囲と対象外
+      description: 親・子、PC・実機の区別と、今回含めない作業
+    validations:
+      required: true
+  - type: textarea
+    id: related
+    attributes:
+      label: 前提・関連 Issue
+      description: 先に完了する必要がある作業や親 Issue の番号
+    validations:
+      required: false
+  - type: textarea
+    id: verification
+    attributes:
+      label: 検証方法
+      description: 実行するコマンドや確認手順、期待する結果
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 完了条件
+      description: 確認できる項目を1行ずつ「- [ ] 」で始めて記載
+    validations:
+      required: true
