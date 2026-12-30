@@ -2,6 +2,10 @@
 
 更新日：2026-12-30
 
+## 開発手順 #8（2026-12-30）
+
+[標準開発フローの策定](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/8)。[標準開発手順](DEVELOPMENT-FLOW.md)と AGENTS.md に依頼の範囲、親子の保存順、PR、再開と完了の判定を記載。 文書リンクと差分を検査。 Windows の既存 WinLibs・Debug で Test-Host.ps1 は CTest 1/1 合格。子 fd57318 に変更なし。
+
 ## ホスト試験の main 統合前確認（2026-12-30）
 
 [PR #7](https://github.com/grace2riku/RX-mtkernel_3_lab/pull/7) で #2 の最小試験と #6 の手順書をまとめて扱う。親 main f6d8530 から作業ブランチ f592a36 までの3コミットを照合し、差分検査に合格。下記の WinLibs と Debug 設定で Test-Host.ps1 を再実行し、ForwardTest.WritesValueOnce は CTest 1/1 合格。子 lab/gr-sakura fd57318 に変更なし。
