@@ -12,7 +12,7 @@ git clone --recurse-submodules https://github.com/grace2riku/RX-mtkernel_3_lab.g
 
 ## 現在の状態
 
-Codex用の作業ルール、環境診断、実験計画、実機確認のチェックリストを準備しました。この PC で既存サンプルをビルドし、E2 Lite で GR-SAKURA に書き込んで LED D2 の点滅を確認しました。GoogleTest＋FFFの最小環境構築、NT-Shell実装、性能測定、RX630移植は次の工程です。
+この PC では既存サンプルの D2 点滅を E2 Lite と GR-SAKURA で確認しました。GoogleTest＋FFF の最小環境を構築し、共通の LED 制御を Windows（#3）と GR-SAKURA（#4）で確認済みです。別 PC での再現（#5）は未完了です。
 
 - [進捗・確認済み環境](docs/STATUS.md)
 - [実験計画と完了条件](docs/PLAN.md)
@@ -68,6 +68,10 @@ gh repo view yuji-katori/RX-mtkernel_3 --json nameWithOwner,defaultBranchRef,url
 Codex で既定の config.yml にアクセスできない場合、通常の端末での認証状態は Codex から判定できません。バージョン確認には別の設定先を一時指定できます。通常のログインは上記の端末で行い、トークンや hosts.yml を作業フォルダにコピーしないでください。
 
 ## 次の工程
+
+[ホスト試験計画](docs/HOST-TESTS.md)の A-1（スイッチのチャタリング [#23](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/23)）から始めます。推奨順は A のホスト単体テスト5例（[#21](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/21)）→ B の μT-Kernel システムコールの偽装6例（[#22](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/22)）→ NT-Shell → 性能調査 → RX630 移植です。[別 PC での LED 試験](docs/LED-REPRODUCTION.md)は並行して進められます。
+
+## リポジトリの構成
 
 このフォルダは実験用のローカルGitリポジトリです。PowerShellで `git status -sb` を実行すると文書・スクリプトの状態が分かります。
 
