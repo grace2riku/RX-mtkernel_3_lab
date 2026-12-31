@@ -4,6 +4,36 @@
 
 最小環境（[#1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1)）では、同じ LED 制御の C を [Windows](#windows-の最小試験) と GR-SAKURA で確認済み。別 PC での再現（#5）は未完了。次は A-1（#23）から進める。
 
+## macOS のホスト試験
+
+Windows と同じ `tests/host` と子の LED 制御を Apple Clang でビルドする。PowerShell、CS+、基板は不要。別の Windows PC での再現（#5）は別途確認する。
+
+### 初回の準備
+
+Xcode Command Line Tools がなければ `xcode-select --install` で導入する。Git、Python 3、CMake 3.24 以上、Ninja、curl、shasum、xmllint を使用する。Homebrew を利用している場合、不足しているツールは `brew install cmake ninja python` などで導入できる。
+
+親をクローンしたディレクトリで、ネット接続中に次を実行する。子に未保存の作業がある場合は先に[作業手順](WORKFLOW.md)を確認する。
+
+```bash
+git submodule update --init RX-mtkernel_3
+./scripts/setup-host-tests.sh
+./scripts/test-host.sh
+```
+
+セットアップは [Windows と共通の固定版](../tests/host/dependencies.json) の GoogleTest と FFF を取得し、SHA-256 が一致した ZIP だけを `artifacts/host/cache/` に保存する。
+
+### 日々の実行
+
+```bash
+./scripts/test-host.sh
+```
+
+子と ZIP がそろっていればオフラインで実行できる。依存の版が変わった場合や ZIP の欠落・ハッシュ不一致が出た場合は、接続してセットアップを再実行する。
+
+Debug ビルド先は `artifacts/host/builds/macos/`。初期構成では CTest の host_smoke と host_led が 2/2 合格し、表示された `artifacts/host/results/macos.*` 以下の XML に合計4件が記録される。試験失敗、XML 欠落、各実行ファイルの実行件数が0件の場合は非ゼロで終了する。
+
+main 向け PR と main への push では [macOS のワークフロー](../.github/workflows/macos-host.yml) で同じ手順を実行する。Windows の必須チェックは従来どおり。
+
 ## Windows の最小試験
 
 親の最小試験（#2）と子の LED 制御（#3）を一緒にビルドする。CS+ と基板は不要。別 PC で比較する場合は [LED 単体テストの再現手順（#5）](LED-REPRODUCTION.md) の親子の版を使う。

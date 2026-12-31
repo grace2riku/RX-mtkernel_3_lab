@@ -4,6 +4,8 @@ GR-SAKURAを使ってRX対応μT-Kernel 3.0を実験し、将来のRX630移植�
 
 ## 開発を始める
 
+Mac で作業する場合は[macOS のホスト試験](docs/HOST-TESTS.md#macos-のホスト試験)を参照してください。初回設定後は `./scripts/test-host.sh` でオフラインでも実行できます。
+
 [日々の開発手順](docs/WORKFLOW.md) で、CS+ で開く場所、動作確認後の保存、フォーク元の更新を説明します。別 PC への取得や復元は [Git コマンド集](docs/GIT-COMMANDS.md) を参照してください。
 
 ```powershell
