@@ -2,6 +2,14 @@
 
 更新日：2026-12-31
 
+## [テストの目的とコメントの書き分け](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/40)（2026-12-31、ローカル確認済み）
+
+親 `docs/issue-40-test-intent` の基準は c333e0fec67a545a3588cce2a5dbab985335daca。子は 3ac7535be98d93e302456bd3be69d2aca57fb207 のまま。[AGENTS.md](../AGENTS.md) に How・What・Why・Why not の指針を追加した。
+
+- [LedTest.KeepsOffOnError](../tests/host/led_test.cpp) で、点灯要求（引数 1）が 1 回、書き込み結果が -7 のときに `led_step` が -7 を返し、`state.on` が 0 のままという検証内容と命名例を照合した。
+- macOS、Apple Clang 15.0.0、CMake 4.3.4、Ninja 1.13.2、Debug で `./scripts/test-host.sh` は終了 0。CTest 2/2、GoogleTest 4 件（WritesValueOnce、TurnsOnThenOff、KeepsOffOnError、RetriesOnNextStep）が合格。差分検査も合格。
+- PowerShell がないため環境診断は Git と各ツールで代替。Windows、CC-RX、実機確認は未実施。
+
 ## [学習ノート](LEARNING-NOTES.md) [#38](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/38)（2026-12-31、ローカル確認済み）
 
 親 docs/issue-38-learning-notes の基準は 4e93f7c04f9984e837dc8d58585707e5f1c22b41。子は 3ac7535be98d93e302456bd3be69d2aca57fb207 のまま。README に入口を追加した。
