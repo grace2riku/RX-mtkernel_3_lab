@@ -2,6 +2,16 @@
 
 更新日：2026-12-31
 
+## macOS のホスト試験 [#36](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/36)（2026-12-31、ローカル確認済み）
+
+親 feature/issue-36-macos-host-tests の基準は bfe9bcad3cdc0faada7578f880b97301cb79eb9f。子は 3ac7535be98d93e302456bd3be69d2aca57fb207 を初期化し、変更なし。[Mac の手順](HOST-TESTS.md#macos-のホスト試験)と CI を追加した。
+
+- macOS 13.7.8（Intel x86_64）、Apple Clang 15.0.0、Python 3.12.8、CMake／CTest 4.3.4、Ninja 1.13.2、Debug。setup-host-tests.sh で両 ZIP の SHA-256 が一致。test-host.sh の初回と再実行は両方とも終了 0、CTest 2/2 合格。
+- 各回の XML で ForwardTest.WritesValueOnce、LedTest.TurnsOnThenOff、LedTest.KeepsOffOnError、LedTest.RetriesOnNextStep の全4件が合格。#34 の Windows 記録と一致した。
+- 一時コピーで FFF の ZIP 欠落と破損は各終了 1、期待値を 42 から 43 に変えると WritesValueOnce が失敗して終了 8、GTEST_FILTER で全件除外すると終了 1 を確認。
+- 利用者のターミナルでも CTest 2/2、保存した XML 2本で全4件合格を確認。完了処理の再実行も全4件合格、終了 0。
+- PowerShell がなく環境診断の ps1 は未実施。Git と各ツールで直接確認した。Windows と macOS の CI 結果は PR と #36 に記録する。手元での Apple Silicon、Windows、CC-RX、実機確認は未実施。#5 は継続。
+
 ## NT-Shell 前のホスト試験計画 [#34](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/34)（2026-12-31、文書整備）
 
 親 docs/issue-34-host-test-plan の基準は fa2f9f9088ffb20c59bcf17e2e60c25ffd62b7b3、子は 3ac7535be98d93e302456bd3be69d2aca57fb207。子の変更なし。
