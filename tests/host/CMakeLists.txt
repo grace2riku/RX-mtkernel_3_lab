@@ -18,7 +18,10 @@ set(app "${CMAKE_CURRENT_SOURCE_DIR}/../../RX-mtkernel_3/mtkernel_3/kernel/userm
 add_executable(host_led "${app}/led.c" led_test.cpp)
 target_include_directories(host_led PRIVATE "${app}")
 
-foreach(target host_smoke host_led)
+add_executable(host_button "${app}/button.c" button_test.cpp)
+target_include_directories(host_button PRIVATE "${app}")
+
+foreach(target host_smoke host_led host_button)
     target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/include")
     target_link_libraries(${target} PRIVATE GTest::gtest_main)
     add_test(NAME ${target} COMMAND ${target})

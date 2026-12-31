@@ -2,6 +2,16 @@
 
 更新日：2026-12-31
 
+## A-1 スイッチのチャタリング [#23](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/23)（2026-12-31、macOS 合格）
+
+親 feature/issue-23-switch-debounce は 4e93f7c04f9984e837dc8d58585707e5f1c22b41、子 lab/gr-sakura は 3ac7535be98d93e302456bd3be69d2aca57fb207 が基準。子の実装は [973a1dd](https://github.com/grace2riku/RX-mtkernel_3/commit/973a1dd08f5e6b1607cfec21c02dd82d089dfb18)。[試験仕様・実機手順](BUTTON-DEBOUNCE.md)。
+
+- macOS 13.7.8 x86_64、Apple Clang 15.0.0、CMake／CTest 4.3.4、Ninja 1.13.2、Debug。固定版の依存キャッシュを使用。即時に入力を反映する段階で ./scripts/test-host.sh は既存4件合格、新規3件失敗、終了 8。
+- 連続3回の判定を実装後、同じコマンドで2回とも終了 0、CTest 3/3。各回の XML で host_smoke 1件、host_led 3件、host_button の A1-01〜03 の3件がすべて実行・合格。
+- プッシュ前の再試験も終了 0、CTest 3/3、XML 3本で全7件合格。GR-SAKURA の実機確認は未実施のため #23 は継続。
+- CS+ プロジェクト XML の構文、button.c の登録1件と参照先、テスト用パスの混入がないことを静的に確認。親子の差分検査合格（子は CRLF を許容）。
+- PowerShell がなく診断スクリプトは未実施。Git とツールで直接確認した。Windows、CI、CS+／CC-RX ビルド、実機の極性・周期・通知数は未確認。
+
 ## macOS のホスト試験 [#36](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/36)（2026-12-31、ローカル確認済み）
 
 親 feature/issue-36-macos-host-tests の基準は bfe9bcad3cdc0faada7578f880b97301cb79eb9f。子は 3ac7535be98d93e302456bd3be69d2aca57fb207 を初期化し、変更なし。[Mac の手順](HOST-TESTS.md#macos-のホスト試験)と CI を追加した。

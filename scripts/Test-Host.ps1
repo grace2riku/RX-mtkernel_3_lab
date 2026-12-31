@@ -31,7 +31,7 @@ try {
     $env:GTEST_OUTPUT = $previousOutput
 }
 
-foreach ($name in 'host_smoke', 'host_led') {
+foreach ($name in 'host_smoke', 'host_led', 'host_button') {
     $file = Join-Path $results.FullName "$name.xml"
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
         throw "試験結果がありません。$file"

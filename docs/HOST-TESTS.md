@@ -2,11 +2,11 @@
 
 [全体計画](PLAN.md)の推奨順は **GoogleTest＋FFF の最小環境 → A ホスト単体テスト5例 → B μT-Kernel システムコールの偽装6例 → NT-Shell → 性能調査 → RX630 移植**。
 
-最小環境（[#1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1)）では、同じ LED 制御の C を [Windows](#windows-の最小試験) と GR-SAKURA で確認済み。別 PC での再現（#5）は未完了。次は A-1（#23）から進める。
+最小環境（[#1](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/1)）では、同じ LED 制御の C を [Windows](#windows-の最小試験) と GR-SAKURA で確認済み。別 PC での再現（#5）は未完了。[A-1 の仕様・手順と結果](BUTTON-DEBOUNCE.md)も参照。
 
 ## macOS のホスト試験
 
-Windows と同じ `tests/host` と子の LED 制御を Apple Clang でビルドする。PowerShell、CS+、基板は不要。別の Windows PC での再現（#5）は別途確認する。
+Windows と同じ `tests/host` と子の LED 制御とスイッチ判定を Apple Clang でビルドする。PowerShell、CS+、基板は不要。別の Windows PC での再現（#5）は別途確認する。
 
 ### 初回の準備
 
@@ -30,7 +30,7 @@ git submodule update --init RX-mtkernel_3
 
 子と ZIP がそろっていればオフラインで実行できる。依存の版が変わった場合や ZIP の欠落・ハッシュ不一致が出た場合は、接続してセットアップを再実行する。
 
-Debug ビルド先は `artifacts/host/builds/macos/`。初期構成では CTest の host_smoke と host_led が 2/2 合格し、表示された `artifacts/host/results/macos.*` 以下の XML に合計4件が記録される。試験失敗、XML 欠落、各実行ファイルの実行件数が0件の場合は非ゼロで終了する。
+Debug ビルド先は `artifacts/host/builds/macos/`。CTest の host_smoke、host_led、host_button が 3/3 合格し、表示された `artifacts/host/results/macos.*` 以下の XML に合計7件が記録される。試験失敗、XML 欠落、各実行ファイルの実行件数が0件の場合は非ゼロで終了する。
 
 main 向け PR と main への push では [macOS のワークフロー](../.github/workflows/macos-host.yml) で同じ手順を実行する。Windows の必須チェックは従来どおり。
 
@@ -67,7 +67,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Setup-Host
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.ps1
 ```
 
-通常は2行目だけを実行する。CMake が ZIP の SHA-256 を照合し、Ninja が Debug でビルドする。CTest の `host_smoke` と `host_led` が 2/2 合格し、`$LASTEXITCODE` が 0 なら成功。`ForwardTest.WritesValueOnce` が C++ から C の `forward_value(42)` を呼び、FFF の `write_value` が1回、引数 42 で呼ばれたことを確認する。FFF に同梱された旧版の gtest ヘッダを避けるため、FFF からは `fff.h` だけを取り出す。
+通常は2行目だけを実行する。CMake が ZIP の SHA-256 を照合し、Ninja が Debug でビルドする。CTest の `host_smoke`、`host_led`、`host_button` が 3/3 合格し、`$LASTEXITCODE` が 0 なら成功。`ForwardTest.WritesValueOnce` が C++ から C の `forward_value(42)` を呼び、FFF の `write_value` が1回、引数 42 で呼ばれたことを確認する。FFF に同梱された旧版の gtest ヘッダを避けるため、FFF からは `fff.h` だけを取り出す。
 
 ### LED 試験の判定
 
@@ -79,9 +79,9 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.
 | KeepsOffOnError | -7 | 点灯 | 消灯 |
 | RetriesOnNextStep | -5, 0 | 点灯、点灯 | 消灯、点灯 |
 
-各 step の戻り値は led_write と同じ。表示された `artifacts/host/results/<GUID>/` の host_smoke.xml（1件）と host_led.xml（3件）で failures がともに 0 であることを確認する。実行ごとに別フォルダを使う。
+各 step の戻り値は led_write と同じ。表示された `artifacts/host/results/<GUID>/` の host_smoke.xml（1件）、host_led.xml（3件）、host_button.xml（3件）で failures がすべて 0 であることを確認する。実行ごとに別フォルダを使う。
 
-失敗を再現するには `tests/host/led_test.cpp` の `EXPECT_EQ(-7, led_step(&state))` の期待値だけを -8 に変えて再実行する。終了コードが非ゼロで host_led.xml の KeepsOffOnError に failure があることを確認し、-7 に戻して再実行する。新しい XML で全4件合格を確認する。
+失敗を再現するには `tests/host/led_test.cpp` の `EXPECT_EQ(-7, led_step(&state))` の期待値だけを -8 に変えて再実行する。終了コードが非ゼロで host_led.xml の KeepsOffOnError に failure があることを確認し、-7 に戻して再実行する。新しい XML で全7件合格を確認する。
 
 ### オフライン再ビルド
 
@@ -111,7 +111,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Host.
 
 Windows Server 2022 の Windows PowerShell で、親に記録した子を取得し、[WinLibs の公開 SHA-256](https://github.com/brechtsanders/winlibs_mingw/releases/download/11.5.0posix-12.0.0-ucrt-r1/winlibs-x86_64-posix-seh-gcc-11.5.0-mingw-w64ucrt-12.0.0-r1.zip.sha256) から転記した固定値と配布 ZIP を照合して展開する。Setup-HostTests.ps1 で GoogleTest と FFF を取得・照合し、Test-Host.ps1 -BuildName ci で Debug ビルドと CTest、XML 検査を実行する。
 
-PR の Checks から実行を開き、失敗時は最初に失敗したステップを確認する。試験後は成否にかかわらず Artifacts の `windows-host-results` に host_smoke.xml、host_led.xml と CTest の LastTest.log などを保存する。試験開始前に失敗してファイルがない場合はステップのログを参照する。
+PR の Checks から実行を開き、失敗時は最初に失敗したステップを確認する。試験後は成否にかかわらず Artifacts の `windows-host-results` に host_smoke.xml、host_led.xml、host_button.xml と CTest の LastTest.log などを保存する。試験開始前に失敗してファイルがない場合はステップのログを参照する。
 
 CI で失敗の伝播を確認するには、検証用ブランチだけで KeepsOffOnError の期待値を -7 から -8 に変更し、ジョブの失敗と XML の失敗 1 件を確認する。期待値を戻して同じチェックの成功を確認する。CC-RX ビルド、GR-SAKURA の D2 点滅、割込み・スケジューリング・時間精度は別途ターゲット環境で確認する。
 

@@ -15,7 +15,7 @@ mkdir -p artifacts/host/results
 results=$(mktemp -d "$PWD/artifacts/host/results/macos.XXXXXX")
 echo "GoogleTest XML  $results"
 GTEST_OUTPUT="xml:$results/" ctest --test-dir "$build" --no-tests=error --verbose
-for name in host_smoke host_led; do
+for name in host_smoke host_led host_button; do
     file="$results/$name.xml"
     if [[ $(xmllint --xpath 'boolean(/testsuites/testsuite/testcase[@status="run"])' "$file") != true ]]; then
         echo "試験結果がないか実行件数が0件です。$file" >&2
