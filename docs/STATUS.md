@@ -2,6 +2,16 @@
 
 更新日：2026-12-31
 
+## [学習ノート](LEARNING-NOTES.md) [#38](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/38)（2026-12-31、ローカル確認済み）
+
+親 docs/issue-38-learning-notes の基準は 4e93f7c04f9984e837dc8d58585707e5f1c22b41。子は 3ac7535be98d93e302456bd3be69d2aca57fb207 のまま。README に入口を追加した。
+
+- #23 の親 0da9d44、子 973a1dd を artifacts に取り出し、A1-01〜03 の入力・確定状態・通知累計を全27周期で照合。macOS 13.7.8、Apple Clang 15.0.0（C11／C++17）で同じ button.c に説明用 ButtonExample 1件と元の ButtonTest 3件を別々にリンクし、全件合格、各終了 0。
+- 現行ブランチの ./scripts/test-host.sh は Debug、CMake／CTest 4.3.4、Ninja 1.13.2 で終了 0。CTest 2/2、XML で host_smoke 1件と host_led 3件が合格。
+- markdown-it-py 4.0.0 で README と本文を HTML に変換し、入口、文書内リンク8本、表5個、ひな形の追記を確認。固定リンク先は Git の各版と照合。差分検査合格。
+- 完了処理で説明用1件、#23 の3件、現行の4件を再実行し、全件合格。GitHub 上の表示と CI の結果は PR と #38 に記録する。
+- PowerShell がなく診断は Git とツールで代替。手元での Windows、CC-RX、実機確認は未実施。#23 の実機確認は引き続き同 Issue で扱う。
+
 ## macOS のホスト試験 [#36](https://github.com/grace2riku/RX-mtkernel_3_lab/issues/36)（2026-12-31、ローカル確認済み）
 
 親 feature/issue-36-macos-host-tests の基準は bfe9bcad3cdc0faada7578f880b97301cb79eb9f。子は 3ac7535be98d93e302456bd3be69d2aca57fb207 を初期化し、変更なし。[Mac の手順](HOST-TESTS.md#macos-のホスト試験)と CI を追加した。
