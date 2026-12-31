@@ -21,6 +21,7 @@ git clone --recurse-submodules https://github.com/grace2riku/RX-mtkernel_3_lab.g
 - [GR-SAKURAの初回動作確認](docs/GR-SAKURA.md)
 - [LED の起床処理と CS+ のブレーク手順](docs/LED-DEBUG.md)
 - [PC単体テストの設計](docs/HOST-TESTS.md)
+- [学習ノート](docs/LEARNING-NOTES.md) — スイッチのチャタリング対策を例に、GoogleTest と FFF のテストを1周期ずつ読み解きます。
 - [性能測定・RX630移植](docs/PERFORMANCE-AND-RX630.md)
 - [参照資料](docs/REFERENCES.md)
 
